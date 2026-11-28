@@ -1,5 +1,5 @@
 {
- "at": "2026-11-28 13:15 UTC",
+ "at": "2026-11-28 17:32 UTC",
  "enabled": true,
  "reason": null,
  "used": null,
@@ -14,5 +14,5 @@
  "budget_stop": false,
  "rows": 805,
  "matches": 89,
- "results_filled": 0
+ "results_filled": 84
 }
