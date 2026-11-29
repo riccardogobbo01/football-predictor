@@ -804,16 +804,16 @@ snapshot_utc,league,match_date,kickoff_utc,home,away,market,line,bookmaker,odds_
 2026-11-28 09:19,ligue_1,2026-11-29,2026-11-29 19:45,Olympique Lyon,Monaco,corners,9.5,pinnacle,1.96,1.85,0.48445,0.48662,0.0,34.4,0,without_xg,
 2026-11-28 09:19,ligue_1,2026-11-29,2026-11-29 19:45,Olympique Lyon,Monaco,corners,10.0,pinnacle,2.22,1.64,0.41793,0.37051,0.11611,34.4,0,without_xg,
 2026-11-28 09:19,ligue_1,2026-11-29,2026-11-29 19:45,Olympique Lyon,Monaco,corners,10.5,pinnacle,2.46,1.51,0.36758,0.37051,0.0,34.4,0,without_xg,
-2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 11:30,Udinese,Fiorentina,cards,3.0,pinnacle,1.36,3.04,0.71007,0.53266,0.20324,7.2,0,without_xg,
-2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 11:30,Udinese,Fiorentina,cards,3.5,pinnacle,1.65,2.23,0.58095,0.53266,0.0,7.2,0,without_xg,
-2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 11:30,Udinese,Fiorentina,cards,4.0,pinnacle,2.0,1.83,0.47625,0.33805,0.19461,7.2,0,without_xg,
-2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 11:30,Udinese,Fiorentina,cards,4.5,pinnacle,2.45,1.54,0.37591,0.33805,0.0,7.2,0,without_xg,
-2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 11:30,Udinese,Fiorentina,cards,5.0,pinnacle,3.29,1.31,0.26195,0.18897,0.14908,7.2,0,without_xg,
-2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 11:30,Udinese,Fiorentina,corners,8.5,pinnacle,1.57,2.36,0.60988,0.59131,0.0,7.2,0,without_xg,
-2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 11:30,Udinese,Fiorentina,corners,9.0,pinnacle,1.74,2.11,0.55159,0.46859,0.12272,7.2,0,without_xg,
-2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 11:30,Udinese,Fiorentina,corners,9.5,pinnacle,1.98,1.87,0.48486,0.46859,0.0,7.2,0,without_xg,
-2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 11:30,Udinese,Fiorentina,corners,10.0,pinnacle,2.23,1.66,0.42108,0.35322,0.11537,7.2,0,without_xg,
-2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 11:30,Udinese,Fiorentina,corners,10.5,pinnacle,2.48,1.53,0.37123,0.35322,0.0,7.2,0,without_xg,
+2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 11:30,Udinese,Fiorentina,cards,3.0,pinnacle,1.36,3.04,0.71007,0.53266,0.20324,7.2,0,without_xg,3.0
+2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 11:30,Udinese,Fiorentina,cards,3.5,pinnacle,1.65,2.23,0.58095,0.53266,0.0,7.2,0,without_xg,3.0
+2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 11:30,Udinese,Fiorentina,cards,4.0,pinnacle,2.0,1.83,0.47625,0.33805,0.19461,7.2,0,without_xg,3.0
+2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 11:30,Udinese,Fiorentina,cards,4.5,pinnacle,2.45,1.54,0.37591,0.33805,0.0,7.2,0,without_xg,3.0
+2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 11:30,Udinese,Fiorentina,cards,5.0,pinnacle,3.29,1.31,0.26195,0.18897,0.14908,7.2,0,without_xg,3.0
+2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 11:30,Udinese,Fiorentina,corners,8.5,pinnacle,1.57,2.36,0.60988,0.59131,0.0,7.2,0,without_xg,7.0
+2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 11:30,Udinese,Fiorentina,corners,9.0,pinnacle,1.74,2.11,0.55159,0.46859,0.12272,7.2,0,without_xg,7.0
+2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 11:30,Udinese,Fiorentina,corners,9.5,pinnacle,1.98,1.87,0.48486,0.46859,0.0,7.2,0,without_xg,7.0
+2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 11:30,Udinese,Fiorentina,corners,10.0,pinnacle,2.23,1.66,0.42108,0.35322,0.11537,7.2,0,without_xg,7.0
+2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 11:30,Udinese,Fiorentina,corners,10.5,pinnacle,2.48,1.53,0.37123,0.35322,0.0,7.2,0,without_xg,7.0
 2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 14:00,Sassuolo,Napoli,cards,2.0,pinnacle,1.19,4.39,0.81829,0.60075,0.21576,9.7,0,without_xg,
 2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 14:00,Sassuolo,Napoli,cards,2.5,pinnacle,1.52,2.5,0.63273,0.60075,0.0,9.7,0,without_xg,
 2026-11-29 04:19,serie_a,2026-11-29,2026-11-29 14:00,Sassuolo,Napoli,cards,3.0,pinnacle,1.87,1.95,0.51122,0.37718,0.22358,9.7,0,without_xg,
