@@ -42,3 +42,5 @@ backtest/round11_parts/*.err
 
 # MyCombo: cache del backtest (pesante, si ricostruisce)
 backtest/mycombo_parts/_cache/
+
+backtest/round14_parts/_cache/
