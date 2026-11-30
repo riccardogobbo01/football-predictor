@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30 09:17 UTC",
+  "generated_at": "2026-11-30 15:42 UTC",
   "model": {
     "name": "Poisson-stack (with_xg, ripiego without_xg)",
     "trained_at": "2026-11-23 15:35 UTC",
@@ -116,7 +116,7 @@
     "skipped": [],
     "cross_check": null,
     "fetched_on": "2026-11-30",
-    "clubs": 739
+    "clubs": 740
   },
   "monitor": {
     "version": "v6-eloodds",
@@ -199,7 +199,7 @@
           "home_full": "US Lecce",
           "away_full": "Atalanta BC",
           "matchday": 13,
-          "referee": "Drigo",
+          "referee": "Mattia Drigo",
           "referee_source": "aia",
           "home_dc": "Lecce",
           "away_dc": "Atalanta",
@@ -463,7 +463,7 @@
                 "pct": -16.0
               },
               "referee": {
-                "name": "Drigo",
+                "name": "Mattia Drigo",
                 "delta": null
               }
             },
@@ -511,7 +511,7 @@
                 "pct": -9.6
               },
               "referee": {
-                "name": "Drigo",
+                "name": "Mattia Drigo",
                 "delta": null
               }
             },
@@ -688,7 +688,7 @@
             "n": 20000,
             "n_web": 4000,
             "web_days": 4,
-            "referee": "Drigo"
+            "referee": "Mattia Drigo"
           }
         },
         {
