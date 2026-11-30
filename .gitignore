@@ -44,3 +44,4 @@ backtest/round11_parts/*.err
 backtest/mycombo_parts/_cache/
 
 backtest/round14_parts/_cache/
+backtest/round14b_parts/_cache/
