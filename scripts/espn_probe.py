@@ -72,15 +72,21 @@ def summary(code, eid):
 
 
 def ci():
-    """Una partita (la piu' recente finita della Serie A negli ultimi 10 giorni): scoreboard + summary; esce con 0 anche se bloccato (serve il rapporto)."""
+    """Una partita (Serie A, ultima domenica o sabato con partite finite): scoreboard (una data per richiesta, gli intervalli danno HTTP 400) + summary; esce con 0 anche se bloccato (serve il rapporto)."""
     import datetime as dt_
     today = dt_.datetime.utcnow().date()
-    rng = f"{(today - dt_.timedelta(days=10)).strftime('%Y%m%d')}-{today.strftime('%Y%m%d')}"
+    days = [today - dt_.timedelta(days=k) for k in range(1, 9)]
+    cand = [d for d in days if d.weekday() == 6] + [d for d in days if d.weekday() == 5]
     try:
-        b = board("ita.1", rng)
-        evs = [e for e in (b or {}).get("events", []) if e["status"]["type"]["state"] == "post"]
+        evs, tried = [], 0
+        for d in cand[:3]:
+            tried += 1
+            b = board("ita.1", d.strftime("%Y%m%d"))
+            evs = [e for e in (b or {}).get("events", []) if e["status"]["type"]["state"] == "post"]
+            if evs:
+                break
         if not evs:
-            print("nessuna partita finita negli ultimi 10 giorni")
+            print(f"nessuna partita finita nei {tried} giorni provati")
             return 0
         e = evs[-1]
         d = summary("ita.1", e["id"])
