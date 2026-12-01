@@ -49,7 +49,14 @@ REAL_COL = {"cards": "yellow_real", "corners": "corners_real"}
 
 
 # ───────────────────────────── chiave e rete ─────────────────────────────
+def disabled() -> bool:
+    """ODDS_API_DISABLED=1 (anche true/yes): The Odds API non si chiama MAI (copie di prova, backtest, anteprime locali), qualunque chiave ci sia in ambiente o in .env."""
+    return os.environ.get("ODDS_API_DISABLED", "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def load_key() -> str:
+    if disabled():
+        return ""
     k = os.environ.get("ODDS_API_KEY", "").strip()
     if k:
         return k
@@ -253,8 +260,10 @@ def run(all_data: dict, history, today, out_dir: str, log, now=None, key=None, h
     try:
         df = load(path)
         key = load_key() if key is None else key
+        if disabled() and http is http_get:                                            # nessuna chiamata di rete reale con ODDS_API_DISABLED
+            key = ""
         if not key:
-            st["reason"] = "ODDS_API_KEY non impostata: raccolta saltata"
+            st["reason"] = "ODDS_API_KEY non impostata o ODDS_API_DISABLED attivo: raccolta saltata"
         else:
             st["enabled"] = True
             done = set(map(tuple, df[KEY].drop_duplicates().to_numpy())) if len(df) else set()

@@ -5,9 +5,9 @@ UI_JS = sezione «MyCombo» del pannello di dettaglio (combo proposte con calcol
 CORE_JS = r'''
 var MCCORE = (function () {
   "use strict";
-  var NCOL = 10;
-  var COL = { hg: 0, ag: 1, hth: 2, ath: 3, tiri_c: 4, tiri_o: 5, sot_c: 6, sot_o: 7, corner_t: 8, gialli_t: 9 };
-  var STAT = { tiri: "tiri", sot: "tiri in porta", corner: "corner", gialli: "gialli" };
+  var NCOL = 13;
+  var COL = { hg: 0, ag: 1, hth: 2, ath: 3, tiri_c: 4, tiri_o: 5, sot_c: 6, sot_o: 7, corner_t: 8, gialli_t: 9, par_c: 10, par_o: 11, rosso: 12 };
+  var STAT = { tiri: "tiri", sot: "tiri in porta", corner: "corner", gialli: "gialli", par: "parate" };
   var RES = { "0": "1", "1": "X", "2": "2", "0,1": "1X", "0,2": "12", "1,2": "X2" };
   function n1(x) { return x.toFixed(1).replace(".", ","); }
 
@@ -20,6 +20,7 @@ var MCCORE = (function () {
     if (k === "htou") { return "1T Over " + n1(s[1]) + " gol"; }
     if (k === "team") { return (s[2] === "c" ? h : a) + (s[3] === "over" ? " Over " : " Under ") + n1(s[4]) + " " + STAT[s[1]]; }
     if (k === "tot") { return (s[2] === "over" ? "Over " : "Under ") + n1(s[3]) + " " + STAT[s[1]] + " totali" + (s[1] === "corner" ? " (indicativo)" : ""); }
+    if (k === "red") { return "Espulsione: " + (s[1] ? "sì" : "no") + " (stima indicativa)"; }
     return "";
   }
 
@@ -47,6 +48,9 @@ var MCCORE = (function () {
     if (k === "tot") {
       col = COL[s[1] + "_t"];
       return function (d, o) { var x = d[o + col]; return s[2] === "over" ? x > s[3] : x < s[3]; };
+    }
+    if (k === "red") {
+      return function (d, o) { var r = d[o + 12] > 0; return s[1] ? r : !r; };
     }
     return function () { return false; };
   }
@@ -123,9 +127,9 @@ var MCUI = (function () {
   }
   function html(f) {
     var c = f.combo, h = f.home, a = f.away, out = "";
-    out += '<div class="pn-note">Combo costruite da ' + c.n.toLocaleString("it-IT") + ' scenari simulati della partita (punteggio, primo tempo, tiri, tiri in porta, corner, gialli e falli con le loro correlazioni). ' +
-      'Ogni giocata è un evento sullo stesso scenario, quindi la probabilità congiunta tiene conto delle dipendenze. Quota equa = 1 / probabilità congiunta. Corner e gialli sono <b>indicativi</b> (stime meno precise). ' +
-      'Validazione walk-forward 2022/23-2025/26 su 21.243 combo: probabilità prevista 36,7%, frequenza reale 36,9%.</div>';
+    out += '<div class="pn-note">Combo costruite da ' + c.n.toLocaleString("it-IT") + ' scenari simulati della partita (punteggio, primo tempo, tiri, tiri in porta, parate, corner, gialli, falli ed espulsione con le loro correlazioni). ' +
+      'Ogni giocata è un evento sullo stesso scenario, quindi la probabilità congiunta tiene conto delle dipendenze. Quota equa = 1 / probabilità congiunta. Corner e gialli sono <b>indicativi</b> (stime meno precise). Le parate di squadra e l\'espulsione (stima indicativa) si trovano solo in «componi tu». ' +
+      'Validazione walk-forward 2022/23-2025/26 su 21.243 combo (simulatore con parate ed espulsione): probabilità prevista 36,7%, frequenza reale 36,5%.</div>';
     if (!c.combos.length) {
       return out + '<div class="pn-note">Nessuna combo con quota equa tra 2,00 e 3,00 per questa partita.</div>' + composeHtml(f);
     }
@@ -154,9 +158,12 @@ var MCUI = (function () {
       { id: "htou", name: "Primo tempo: Over gol", fields: [["l", "Linea", [["0.5", "0,5"], ["1.5", "1,5"]]]], spec: function (v) { return ["htou", +v.l]; } },
       { id: "tiri", name: "Tiri (squadra)", fields: [["s", "Squadra", [["c", f.home], ["o", f.away]]], ["d", "", OU], ["l", "Linea", range(3.5, 25.5)]], spec: function (v) { return ["team", "tiri", v.s, v.d, +v.l]; } },
       { id: "sot", name: "Tiri in porta (squadra)", fields: [["s", "Squadra", [["c", f.home], ["o", f.away]]], ["d", "", OU], ["l", "Linea", range(0.5, 12.5)]], spec: function (v) { return ["team", "sot", v.s, v.d, +v.l]; } },
+      { id: "par", name: "Parate (squadra)", fields: [["s", "Squadra", [["c", f.home], ["o", f.away]]], ["d", "", OU], ["l", "Linea", range(0.5, 8.5)]], spec: function (v) { return ["team", "par", v.s, v.d, +v.l]; } },
       { id: "gialli", name: "Gialli totali", fields: [["d", "", OU], ["l", "Linea", range(0.5, 8.5)]], spec: function (v) { return ["tot", "gialli", v.d, +v.l]; } },
       { id: "corner", name: "Corner totali (indicativo)", fields: [["d", "", OU], ["l", "Linea", range(4.5, 16.5)]], spec: function (v) { return ["tot", "corner", v.d, +v.l]; } }
-    ];
+    ].concat(f.combo && f.combo.rare ? [
+      { id: "red", name: "Espulsione (stima indicativa)", fields: [["v", "", [["1", "Almeno un rosso"], ["0", "Nessun rosso"]]]], spec: function (v) { return ["red", v.v === "1"]; } }
+    ] : []);
   }
   function sel(cls, key, opts, val) {
     return '<select class="' + cls + '" data-k="' + key + '">' + opts.map(function (o) {
@@ -167,7 +174,7 @@ var MCUI = (function () {
     var m = mk.filter(function (x) { return x.id === mid; })[0];
     return m.fields.map(function (fl) {
       var def = null;
-      if (fl[0] === "l") { def = (mid === "tiri") ? "11.5" : (mid === "sot") ? "3.5" : (mid === "gialli") ? "3.5" : (mid === "corner") ? "9.5" : (mid === "gtot") ? "2.5" : undefined; }
+      if (fl[0] === "l") { def = (mid === "tiri") ? "11.5" : (mid === "sot") ? "3.5" : (mid === "par") ? "2.5" : (mid === "gialli") ? "3.5" : (mid === "corner") ? "9.5" : (mid === "gtot") ? "2.5" : undefined; }
       return sel("mc-fld", fl[0], fl[2], def);
     }).join("");
   }

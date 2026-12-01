@@ -185,5 +185,61 @@
  ],
  "n": 12905,
  "asof": "2026-11-16",
- "note": "correlazione dei punteggi normali (PIT randomizzata) dei residui fuori campione; backtest/run_mycombo_report.py"
+ "note": "correlazione dei punteggi normali (PIT randomizzata) dei residui fuori campione; backtest/run_mycombo_report.py",
+ "red": {
+  "vars": [
+   "gol_c",
+   "gol_o",
+   "tiri_c",
+   "tiri_o",
+   "sot_c",
+   "sot_o",
+   "corner_c",
+   "corner_o",
+   "gialli_c",
+   "gialli_o",
+   "falli_c",
+   "falli_o"
+  ],
+  "corr_with": [
+   0.01044,
+   0.00595,
+   0.0069,
+   -0.02018,
+   0.00332,
+   -0.01951,
+   -0.00745,
+   -0.01989,
+   0.07788,
+   0.08344,
+   0.00642,
+   0.0211
+  ],
+  "n": 5377,
+  "seasons": "2019/20-2021/22",
+  "p_mean": 0.17464,
+  "yes_rate": 0.16719,
+  "residual_sd": 0.99356,
+  "min_eigenvalue_13x13": 0.29634,
+  "check_2022_2025": [
+   0.01293,
+   0.01456,
+   0.01964,
+   -0.00483,
+   1e-05,
+   0.00907,
+   -0.01425,
+   -0.01361,
+   0.07195,
+   0.06872,
+   0.00826,
+   0.03145
+  ],
+  "check_n": 7081,
+  "extra": {
+   "gol_casa_meno_gol_ospite": 0.00295,
+   "gialli_totali": 0.10606
+  },
+  "note": "Correlazioni dell'espulsione (punteggio normale da PIT randomizzata della probabilita' del modello delle espulsioni) con le 12 variabili, stimate sulle sole stagioni 2019/20-2021/22; check_2022_2025 = stesse correlazioni sull'held-out (solo descrittivo, non usato). La matrice 12x12 'corr' non cambia. backtest/fit_mycombo_red.py"
+ }
 }

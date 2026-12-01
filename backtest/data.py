@@ -93,8 +93,8 @@ def _parse_one(raw: bytes, season: int, league: str) -> pd.DataFrame:
     out["hg"] = pd.to_numeric(df["FTHG"], errors="coerce")
     out["ag"] = pd.to_numeric(df["FTAG"], errors="coerce")
     # tiri in porta (HST/AST, usati dal modello 1X2) e statistiche di partita (tiri, corner, gialli,
-    # falli: HS/AS, HC/AC, HY/AY, HF/AF) per il modello delle "Statistiche attese"
-    for col in ("HST", "AST", "HS", "AS", "HC", "AC", "HY", "AY", "HF", "AF", "HTHG", "HTAG"):
+    # falli: HS/AS, HC/AC, HY/AY, HF/AF; espulsioni HR/AR, s7) per il modello delle "Statistiche attese"
+    for col in ("HST", "AST", "HS", "AS", "HC", "AC", "HY", "AY", "HF", "AF", "HTHG", "HTAG", "HR", "AR"):
         out[col] = pd.to_numeric(df[col], errors="coerce") if col in df.columns else np.nan
 
     odds = _first_available(df, AVG_ODDS)

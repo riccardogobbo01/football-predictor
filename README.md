@@ -90,9 +90,18 @@ del primo tempo previsti e reali, e `stats_version` (`config.STATS_VERSION`, sep
   ridondanti e senza combo quasi identiche, con la probabilita' «come se fossero indipendenti»; un campo per la quota Sisal calcola nel browser valore atteso e margine implicito (nulla viene
   salvato). La modalita' «componi tu» (2-6 giocate, linea a scelta, quota totale) usa 4.000 scenari della partita (`docs/mycombo/*.bin`, solo per le partite dei prossimi 4 giorni) e avverte
   se le giocate sono incompatibili (probabilita' zero). Validazione walk-forward 2022/23-2025/26 su 21.243 combo (`backtest/results_mycombo.md`, protocollo in `backtest/mycombo_parts/prereg.md`):
-  probabilita' prevista 36,7 %, frequenza reale 36,9 %. Registro a carta in `docs/mycombo_history.csv` (combo proposte e, a partita finita, esito dal CSV di football-data) e sezione
+  probabilita' prevista 36,7 %, frequenza reale 36,9 % (rifatta con il simulatore s7, `backtest/release_s7_parts/`: 36,7 % contro 36,5 %). Registro a carta in `docs/mycombo_history.csv` (combo proposte e, a partita finita, esito dal CSV di football-data) e sezione
   «MyCombo (registro a carta)» del resoconto. Se `models/mycombo_corr.json` manca la funzione si spegne e il resto del sito non cambia. Rifare la validazione: `backtest/run_mycombo.py`
   (PREP, SEASON, poi `run_mycombo_report.py`).
+- **Parate ed espulsioni** (versione `s7-parate-rossi`, MyCombo `mc2-t2-rossi`; round 14/14b, `backtest/results_round14.md`, `results_round14b.md`, rivalidazione del rilascio in `backtest/release_s7_parts/`):
+  (1) i tiri in porta dello scenario di MyCombo sono estratti **condizionati ai gol** (T2: troncamento a `sot >= gol` con il rango della copula e media NB ricalibrata in modo che la marginale resti quella
+  del modello; `tiri >= tiri in porta`); parate della squadra = tiri in porta dell'avversario − gol dell'avversario (football-data.co.uk: gli autogol non sono separabili), mostrate nel pannello «Tiri»
+  (media e linee 1,5-4,5 per squadra) e come giocate «componi tu»; (2) **espulsioni** (`predictions/reds.py`, costanti in `models/reds.json` da `backtest/fit_reds_cfg.py`): probabilita' di almeno un
+  rosso = 1 − exp(−(λ casa + λ ospite)), λ = tasso di lega (tre stagioni complete) × livello recente (H = 52 settimane, k = 400) × (gialli attesi / media di lega)^β; **stima indicativa** (guadagno sul tasso
+  medio di lega di 0,002 di log-loss, non significativo); sezione «Eventi rari» del pannello e giocata «Espulsione» in «componi tu» (variabile della copula, correlazioni in
+  `models/mycombo_corr.json["red"]`, stimate fino al 2021/22 da `backtest/fit_mycombo_red.py`). **β e G di `models/reds.json` si ristimano a mano con `python -I -X utf8 backtest/fit_reds_cfg.py` (dopo `backtest/run_round14.py PREP`) a ogni inizio stagione: nessuna automazione per ora; il training settimanale non le aggiorna.** Le combo proposte dal sito usano il catalogo di sempre. `history.csv` ha le colonne `saves_pred_h/_a`,
+  `sv_h_o15 … sv_a_o45`, `red_p` (congelate al calcio d'inizio) e `saves_real_h/_a`, `red_real` (dal CSV); il resoconto mostra la calibrazione settimanale. Nella sezione espulsioni del resoconto una lega e' segnalata in evidenza se il previsto si scosta dal reale di piu' di 2 punti dopo almeno 60 partite con previsione s7. Il registro a carta di MyCombo ha la colonna
+  `mc_version` (righe precedenti = `mc1`); le combo «componi tu» si calcolano solo nel browser e non sono nel registro.
 - **Monitoraggio a carta** (`predictions/paper_monitor.py`, sezione del resoconto; solo resoconto, nessun effetto sul modello): tre anomalie del round 11 con regole fissate l'11/11/2026 e
   solo partite giocate da quella data, dalle quote medie pre-partita di football-data.co.uk senza margine: (a) Serie A, ospite con probabilita' >= 45 %; (b) La Liga, favorita in casa >= 60 %;
   (c) pareggi tra squadre equilibrate (|p casa − p ospite| <= 10 punti, 5 campionati). Per ciascuna: partite, frequenza reale contro implicita, rendimento teorico a quota media, IC a blocchi
@@ -127,6 +136,14 @@ del primo tempo previsti e reali, e `stats_version` (`config.STATS_VERSION`, sep
   senza previsione non viene aggiunta. `p_o25` = probabilita' di Over 2,5 emessa, usata dal riquadro di monitoraggio (calibrazione dell'Over 2,5: previsto medio
   contro reale); `scripts/backfill_issued.py` la ricostruisce dalle copie di `predictions.json` in git per le righe precedenti.
 - `python -I -X utf8 backtest/run_round6_prod.py` riproduce con il codice di produzione i risultati della fase 1 del round 6.
+
+## Regole di sviluppo
+- **The Odds API non va mai chiamata da copie di prova, anteprime locali o script di backtest** (ogni chiamata consuma i 500 crediti mensili del piano gratuito). Prima di lanciare `scripts/generate_static.py` o qualsiasi codice che importi
+  `predictions.odds_secondary` fuori da GitHub Actions imposta `ODDS_API_DISABLED=1` (PowerShell: `$env:ODDS_API_DISABLED = "1"`): `odds_secondary.load_key()` restituisce chiave vuota anche se `ODDS_API_KEY` e' nell'ambiente
+  o nel file `.env`, e `run()` non fa nessuna chiamata di rete (stato «raccolta saltata»). In alternativa lavora in una copia senza `.env`. Solo `scripts/odds_probe.py` senza il flag chiama l'API, e solo su richiesta esplicita.
+- Nessuna chiave (The Odds API, football-data.org, API-Football) nel codice, nei log o in chat: variabile d'ambiente o `.env` (ignorato da git).
+- Gli script di `backtest/` non toccano `docs/`, `models/` e `predictions/` se non e' scritto nel protocollo del round; le correzioni al simulatore si provano nel codice del round prima di entrare in produzione.
+- Commit e push solo su richiesta esplicita; modifiche ai workflow le fa l'utente.
 
 ## Avvio locale
 

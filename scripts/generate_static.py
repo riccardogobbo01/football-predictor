@@ -53,7 +53,7 @@ import pandas as pd
 import requests
 
 from backtest import data, eloodds
-from predictions import cups, espn, levels as levels_mod, monitor, mycombo, mycombo_js, referee_sources
+from predictions import cups, espn, levels as levels_mod, monitor, mycombo, mycombo_js, referee_sources, reds as reds_mod
 from predictions import stack_predictor as sp
 from config import REC_DRAW_THRESHOLD, STATS_VERSION
 
@@ -450,6 +450,17 @@ PANEL_JS = r'''
       statCell('Totale', o.total, o.int_total) +
       '</div><div class="stat-cap">Over / Under sul totale</div>' + ouRows(o.over) + '</div>';
   }
+  function savesBlock(sv, h, a) {
+    function cell(name, v) {
+      return '<div class="stat-cell"><span class="stat-l">' + name + '</span><span class="stat-v">' + v.toFixed(1) + '</span><span class="stat-sub">parate attese</span></div>';
+    }
+    return '<div class="stat-block"><div class="stat-head"><span class="stat-name">Parate del portiere</span><span class="stat-total">' + (sv.c.mean + sv.o.mean).toFixed(1) + '</span></div>' +
+      '<div class="stat-grid">' + cell(h, sv.c.mean) + cell(a, sv.o.mean) + '</div>' +
+      '<div class="stat-cap">' + h + ': Over / Under parate</div>' + ouRows(sv.c.over) +
+      '<div class="stat-cap">' + a + ': Over / Under parate</div>' + ouRows(sv.o.over) +
+      '<div class="pn-note">Parate della squadra = tiri in porta dell\'avversario meno gol dell\'avversario (dati football-data.co.uk: un autogol conta come gol subito e non come tiro, quindi le parate reali sono a volte sottostimate di 1). ' +
+      'Dallo scenario simulato della partita, con i tiri in porta condizionati ai gol. Linee 1,5-4,5 calibrate entro 1 punto sul 2022/23-2025/26.</div></div>';
+  }
   function more3(title, arr, h, a) {
     return '<div class="stat-cap">' + title + '</div><div class="kv-grid3">' + kv(h, arr[0]) + kv("Pari", arr[1]) + kv(a, arr[2]) + '</div>';
   }
@@ -555,6 +566,7 @@ PANEL_JS = r'''
       if (st.shots) { g3 += statBlock("Tiri totali", st.shots, h, a, "", "tiri", lg); }
       if (st.sot) { g3 += statBlock("Tiri in porta totali", st.sot, h, a, "", "tiri in porta", lg); }
       if (wm.shots) { g3 += more3("Chi fa più tiri", wm.shots, h, a); }
+      if (f.combo && f.combo.saves) { g3 += savesBlock(f.combo.saves, h, a); }
       if (g3) { out += grp("Tiri", g3 + noteHtml, false); }
 
       var g4 = "";
@@ -572,6 +584,15 @@ PANEL_JS = r'''
       if (wm.yellows) { g5 += more3("Chi prende più gialli", wm.yellows, h, a); }
       if (st.fouls) { g5 += statBlock("Falli totali", st.fouls, h, a, "falli", "falli", lg); }
       if (g5) { out += grp("Cartellini e falli", g5 + noteHtml, false); }
+    }
+
+    var rr = (f.rare && f.rare.red) ? f.rare.red : (f.combo && f.combo.rare && f.combo.rare.red ? f.combo.rare.red : null);
+    if (rr && !f.cup) {
+      out += grp("Eventi rari", sec("Espulsione nella partita <span class='pill pill-warn'>stima indicativa</span>",
+        prow("Rosso: sì", rr.p) + prow("Rosso: no", 1 - rr.p) +
+        (rr.p_home !== undefined ? '<div class="kv-grid">' + kv("Rosso a " + h, rr.p_home) + kv("Rosso a " + a, rr.p_away) + '</div>' : "") +
+        '<div class="pn-note">Evento raro (circa 1 partita su 6): il modello usa il tasso della lega, il livello recente e i gialli attesi della partita. Nel backtest 2022/23-2025/26 la probabilità prevista era ' +
+        'calibrata (previsto 17,3% contro reale 16,7%) ma il guadagno sul tasso medio di lega è piccolo (circa 0,002 di log-loss, non significativo): da leggere come indicazione, non come previsione precisa.</div>'), false);
     }
 
     if (f.cup) {
@@ -782,7 +803,7 @@ def generate_html(leagues_data: dict, generated_at: str, mon: dict) -> str:
             fx_data[fid] = {"league": ld["name"], "flag": ld["flag"], "date": fix["date"], "time": fix["time"],
                             "matchday": fix["matchday"], "round": round_label,
                             "home": fix["home"], "away": fix["away"],
-                            "pred": pred, "market": fix.get("market"), "stats": fix.get("expected_stats"), "combo": fix.get("mycombo"),
+                            "pred": pred, "market": fix.get("market"), "stats": fix.get("expected_stats"), "combo": fix.get("mycombo"), "rare": fix.get("rare"),
                             "ctx": fix.get("context"), "cup": bool(fix.get("cup")), "elo": fix.get("elo"),
                             "neutral": bool(fix.get("neutral")), "return_leg": bool(fix.get("return_leg"))}
             aria = _html.escape(f"Apri i dettagli di {fix['home']} contro {fix['away']}", quote=True)
@@ -1484,6 +1505,17 @@ def main():
     else:
         stat_levels = None
         log.warning("Livello stagionale: models/stack.json senza registro (stats_v3.level): statistiche senza correzione di livello")
+    # espulsioni (s7-parate-rossi): costanti in models/reds.json, prior e livello dai CSV di football-data.co.uk (colonne HR/AR); senza il file o senza le colonne la sezione e' spenta
+    reds_model = None
+    try:
+        reds_cfg = reds_mod.load_cfg()
+        if reds_cfg and "HR" in df.columns and df["HR"].notna().any():
+            reds_model = reds_mod.RedsModel(df, reds_cfg)
+            log.info("Espulsioni: modello C2 attivo (beta=%.3f, livello H=%s settimane, k=%s; stima indicativa)", reds_cfg["beta"], reds_cfg["H"], reds_cfg["k"])
+        else:
+            log.warning("Espulsioni: models/reds.json o colonne HR/AR mancanti: sezione «Eventi rari» spenta")
+    except Exception as e:
+        log.warning("Espulsioni non disponibili (%s: %s)", type(e).__name__, str(e)[:120])
     fx_market = monitor.fixtures_market()
     log.info("Quote di mercato da fixtures.csv: %d partite dei 5 campionati", len(fx_market))
     new_rows = []
@@ -1492,7 +1524,10 @@ def main():
     mc_cc, mc_payloads = None, {}
     try:
         with open(os.path.join(REPO_ROOT, "models", "mycombo_corr.json"), encoding="utf-8") as fh:
-            mc_cc = mycombo.prepare_corr(json.load(fh)["corr"])
+            _mc = json.load(fh)
+            mc_cc = mycombo.prepare_corr(_mc["corr"], _mc.get("red"))
+            if mc_cc.get("red_b") is None:
+                log.warning("MyCombo: models/mycombo_corr.json senza blocco «red»: espulsione non simulata")
     except Exception as e:
         log.warning("MyCombo spento: models/mycombo_corr.json non disponibile (%s: %s)", type(e).__name__, e)
 
@@ -1559,6 +1594,17 @@ def main():
                                    "away": team_context(g, state, a, fix["date"], today, active)}}
                       for fix, (h, a), pred, row, st in zip(fixtures, names, preds, league_rows, stats_list)]
 
+        for f_, st_ in zip(preds_list, stats_list):  # espulsioni: probabilita' di almeno un rosso (modello C2, stima indicativa); mai bloccare la generazione
+            f_["rare"] = None
+            try:
+                yl = ((st_ or {}).get("yellows") or {}).get("total")
+                o_ = reds_model.lambdas(sp.CSV_CODE[league_key], f_["date"], yl) if reds_model is not None else None
+                if o_ is not None:
+                    f_["rare"] = {"red": {"p": round(reds_mod.p_red(o_[0], o_[1]), 5), "lam": [round(o_[0], 5), round(o_[1], 5)], "g": o_[2]["g"],
+                                          "p_home": round(reds_mod.p_red_side(o_[0]), 5), "p_away": round(reds_mod.p_red_side(o_[1]), 5)}}
+            except Exception as e:
+                log.warning("  Espulsioni %s - %s non calcolate (%s: %s)", f_["home"], f_["away"], type(e).__name__, str(e)[:100])
+
         if mc_cc is not None:                        # MyCombo: simulazione congiunta e combo (mai bloccare la generazione per un errore)
             fh_ = (model.get("stats_v3") or {}).get("first_half") or {}
             share_ = (fh_.get("share") or {}).get(sp.CSV_CODE[league_key], fh_.get("all"))
@@ -1577,6 +1623,7 @@ def main():
                         mc_payloads[r_[1]] = r_[2]
                     n_mc += 1
             log.info("  MyCombo: %d partite in %.1fs", n_mc, time.time() - t_mc)
+        monitor.attach_rare(league_rows, preds_list)                      # parate attese, linee di squadra ed espulsione nello storico (congelate al calcio d'inizio)
 
         all_data[league_key] = {
             "name":         league_info["name"],

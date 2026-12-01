@@ -59,6 +59,7 @@ LEAGUE_CODE = {"serie_a": "I1", "premier_league": "E0", "bundesliga": "D1",
 KEY = ["league", "match_date", "home", "away"]
 
 P3 = ["home", "draw", "away"]
+SV_LINES = ("15", "25", "35", "45")          # linee delle parate di squadra: 1,5 / 2,5 / 3,5 / 4,5
 COLUMNS = (["issued_on", "league", "match_date", "matchday", "home", "away", "home_dc", "away_dc",
             "model_used", "model_version", "fallback_reason"]
            + [f"p_{k}" for k in P3] + [f"pw_{k}" for k in P3] + [f"po_{k}" for k in P3]
@@ -67,7 +68,12 @@ COLUMNS = (["issued_on", "league", "match_date", "matchday", "home", "away", "ho
            + ["shots_pred", "shots_real", "sot_pred", "sot_real", "fouls_pred", "fouls_real", "ht_goals_pred", "ht_goals_real"]
            + ["kickoff", "referee_source", "p_o25", "result_source", "corners_real", "exp_h", "exp_a", "p_o15", "p_o35", "p_btts", "stats_json", "stats_real_json"]
            + [f"bm_{s}_{x}" for s in ("tiri", "sot", "corner", "falli", "gialli") for x in ("h", "a")]
-           + [f"odds_avg_{x}" for x in ("h", "d", "a")])
+           + [f"odds_avg_{x}" for x in ("h", "d", "a")]
+           + ["saves_pred_h", "saves_pred_a"] + [f"sv_{t}_o{ln}" for t in ("h", "a") for ln in SV_LINES] + ["red_p", "saves_real_h", "saves_real_a", "red_real"])
+# s7-parate-rossi (congelate al calcio d'inizio come le altre colonne di previsione, upsert): saves_pred_h/_a = parate attese della squadra di casa / ospite (tiri in porta dell'avversario meno gol
+# dell'avversario, scenari di MyCombo con tiri in porta condizionati ai gol); sv_h_o15 … sv_a_o45 = probabilita' Over 1,5 / 2,5 / 3,5 / 4,5 parate della squadra; red_p = probabilita' di almeno un rosso
+# nella partita (modello delle espulsioni, stima indicativa). Reali (dal CSV di football-data.co.uk): saves_real_h/_a = max(0, tiri in porta avversari − gol avversari) (gli autogol non sono separabili),
+# red_real = rossi totali (HR + AR).
 # odds_avg_h/d/a = quote MEDIE 1X2 pre-partita di fixtures.csv (AvgH/AvgD/AvgA) all'ultima emissione prima del calcio d'inizio (come mkt_*: non si riscrivono dopo l'inizio);
 # servono al monitoraggio a carta (predictions/paper_monitor.py) come ripiego quando il CSV stagionale di football-data.co.uk non ha ancora la partita.
 # bm_<statistica>_h/_a = medie attese di base (casa/ospite, con effetto arbitro, PRIMA del livello stagionale) al momento dell'emissione: servono a
@@ -355,6 +361,33 @@ def attach_yellows(rows: list[dict], stats_list: list, preds: list | None = None
             r["ht_goals_pred"] = float(fh["exp_total"])
 
 
+def attach_rare(rows: list[dict], fixtures: list) -> None:
+    """Parate attese, probabilita' delle linee di squadra e probabilita' di espulsione (dal dict di ogni partita: `mycombo` = vista di MyCombo con `saves`, `rare` = modello delle espulsioni)."""
+    for r, f in zip(rows, fixtures):
+        mc = (f or {}).get("mycombo") or {}
+        sv = mc.get("saves")
+        if sv:
+            r["saves_pred_h"], r["saves_pred_a"] = float(sv["c"]["mean"]), float(sv["o"]["mean"])
+            for side, key in (("h", "c"), ("a", "o")):
+                for ln in SV_LINES:
+                    v = sv[key]["over"].get(f"{ln[0]}.{ln[1]}")
+                    if v is not None:
+                        r[f"sv_{side}_o{ln}"] = float(v)
+        red = ((f or {}).get("rare") or {}).get("red") or ((mc.get("rare") or {}).get("red"))
+        if red and red.get("p") is not None:
+            r["red_p"] = float(red["p"])
+
+
+def _fill_new_real(h: pd.DataFrame, i, r) -> None:
+    """Parate e rossi reali di una partita dal CSV (se mancano): saves_real_h = tiri in porta ospite − gol ospite, saves_real_a = tiri in porta casa − gol casa (minimo 0); red_real = HR + AR."""
+    hst, ast, hg, ag = (getattr(r, c, np.nan) for c in ("HST", "AST", "hg", "ag"))
+    if pd.isna(h.at[i, "saves_real_h"]) and np.isfinite(ast) and np.isfinite(ag) and np.isfinite(hst) and np.isfinite(hg):
+        h.at[i, "saves_real_h"], h.at[i, "saves_real_a"] = float(max(ast - ag, 0)), float(max(hst - hg, 0))
+    hr, ar = getattr(r, "HR", np.nan), getattr(r, "AR", np.nan)
+    if pd.isna(h.at[i, "red_real"]) and np.isfinite(hr) and np.isfinite(ar):
+        h.at[i, "red_real"] = float(hr + ar)
+
+
 def fill_referees(history: pd.DataFrame, found: list[dict], max_days_apart: int = 3) -> int:
     """Riempie (in place) l'arbitro delle righe giocate che non lo hanno, da football-data.org (partite finite recenti).
     found: [{"league", "date", "home_dc", "away_dc", "referee"}]. Non imposta referee_first_seen: l'arbitro non è stato
@@ -404,6 +437,7 @@ def fill_results(history: pd.DataFrame, results: pd.DataFrame, today, max_days_a
         for col, (a_, b_) in REAL_COLS.items():
             if hasattr(r, a_) and hasattr(r, b_) and np.isfinite(getattr(r, a_)) and np.isfinite(getattr(r, b_)):
                 h.at[i, col] = float(getattr(r, a_) + getattr(r, b_))
+        _fill_new_real(h, i, r)
         n_new += 1
         if pd.isna(row["mkt_home"]):
             o = np.array([r.odds_h, r.odds_d, r.odds_a], float)
@@ -414,7 +448,8 @@ def fill_results(history: pd.DataFrame, results: pd.DataFrame, today, max_days_a
     # valori reali anche per le righe giocate prima dell'introduzione delle colonne (o con risultato ma senza valori)
     cols_here = [c for c, (a_, b_) in REAL_COLS.items() if a_ in results.columns and b_ in results.columns]
     if cols_here:
-        missing = h["result"].notna() & (h[cols_here].isna().any(axis=1) | h["stats_real_json"].isna()) & h["league"].isin(LEAGUE_CODE)
+        missing = (h["result"].notna() & (h[cols_here].isna().any(axis=1) | h["stats_real_json"].isna() | (h["saves_pred_h"].notna() & h["saves_real_h"].isna()) | (h["red_p"].notna() & h["red_real"].isna()))
+                   & h["league"].isin(LEAGUE_CODE))
         for i, row in h[missing].iterrows():
             if not isinstance(row["home_dc"], str) or not isinstance(row["away_dc"], str) or row["league"] not in LEAGUE_CODE:
                 continue
@@ -431,6 +466,7 @@ def fill_results(history: pd.DataFrame, results: pd.DataFrame, today, max_days_a
                     rj = real_json_from(lambda c: getattr(r, c, None), REAL_JSON_CSV)
                     if rj:
                         h.at[i, "stats_real_json"] = rj
+                _fill_new_real(h, i, r)
     if n_new:
         log.info("Storico: %d risultati nuovi", n_new)
     return h

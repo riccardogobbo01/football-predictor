@@ -1,0 +1,23 @@
+{
+ "H": 52,
+ "k": 400,
+ "beta": 1.15314,
+ "G": {
+  "D1": 3.7611,
+  "E0": 3.50641,
+  "F1": 3.72816,
+  "I1": 4.40346,
+  "SP1": 4.90463
+ },
+ "n_fit": 17935,
+ "fit_seasons": [
+  2016,
+  2025
+ ],
+ "version": "s7-parate-rossi",
+ "note": "Costanti del modello delle espulsioni C2 (round 14): β = esponente dei gialli attesi (Poisson con offset, un coefficiente); G = media dei gialli attesi di produzione per lega nel campione di stima. Livello (H, k) e prior (tre stagioni complete) si ricalcolano dai CSV; nessun effetto arbitro. Rigenerare con backtest/fit_reds_cfg.py dopo `run_round14.py PREP`.",
+ "first_season": 2016,
+ "prior_back": 3,
+ "min_prior_n": 300,
+ "asof": "2026-11-01"
+}

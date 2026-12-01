@@ -22,6 +22,8 @@ MARKETS = "alternate_totals_cards,alternate_totals_corners"
 
 
 def load_key():
+    if os.environ.get("ODDS_API_DISABLED", "").strip().lower() in ("1", "true", "yes", "on"):
+        return ""
     k = os.environ.get("ODDS_API_KEY", "").strip()
     if k:
         return k

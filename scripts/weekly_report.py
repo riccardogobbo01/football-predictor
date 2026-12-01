@@ -116,9 +116,35 @@ def stats_metrics(df: pd.DataFrame) -> dict:
     return res
 
 
+SV_LINES = [("15", 1.5), ("25", 2.5), ("35", 3.5), ("45", 4.5)]
+RED_ALERT_N, RED_ALERT_GAP = 60, 0.02          # espulsioni: segnalazione in evidenza se |previsto - reale| > 2 punti dopo almeno 60 partite della lega
+
+
+def rare_metrics(df: pd.DataFrame) -> dict:
+    """Parate ed espulsione (s7-parate-rossi): parate attese contro reali per squadra; per ogni linea 1,5-4,5 probabilita' Over prevista contro frequenza reale (casa e ospite insieme);
+    espulsione (almeno un rosso): probabilita' prevista contro frequenza reale. Solo righe con previsione e risultato."""
+    out = {"saves": {"n": 0}, "red": {"n": 0}}
+    if "saves_pred_h" in df.columns:
+        d = df[df["saves_pred_h"].notna() & df["saves_real_h"].notna()]
+        if len(d):
+            lines = {}
+            for ln, v in SV_LINES:
+                pp = np.concatenate([d[f"sv_h_o{ln}"].to_numpy(float), d[f"sv_a_o{ln}"].to_numpy(float)])
+                yy = np.concatenate([(d["saves_real_h"] > v).to_numpy(float), (d["saves_real_a"] > v).to_numpy(float)])
+                ok = np.isfinite(pp)
+                if ok.any():
+                    lines[ln] = {"n": int(ok.sum()), "pred": float(pp[ok].mean()), "real": float(yy[ok].mean())}
+            out["saves"] = {"n": int(len(d)), "pred_h": float(d["saves_pred_h"].mean()), "real_h": float(d["saves_real_h"].mean()), "pred_a": float(d["saves_pred_a"].mean()),
+                            "real_a": float(d["saves_real_a"].mean()), "lines": lines}
+        d = df[df["red_p"].notna() & df["red_real"].notna()]
+        if len(d):
+            out["red"] = {"n": int(len(d)), "pred": float(d["red_p"].mean()), "real": float((d["red_real"] > 0).mean())}
+    return out
+
+
 def summarize(df: pd.DataFrame) -> dict:
-    return {"n": int(len(df)), "x12": one_x_two(df), "goals": goals(df), "stats": stats_metrics(df),
-            "by_league": {lg: {"x12": one_x_two(g), "goals": goals(g), "stats": stats_metrics(g)} for lg, g in df.groupby("league")}}
+    return {"n": int(len(df)), "x12": one_x_two(df), "goals": goals(df), "stats": stats_metrics(df), "rare": rare_metrics(df),
+            "by_league": {lg: {"x12": one_x_two(g), "goals": goals(g), "stats": stats_metrics(g), "rare": rare_metrics(g)} for lg, g in df.groupby("league")}}
 
 
 def played_rows(history: pd.DataFrame) -> pd.DataFrame:
@@ -266,7 +292,47 @@ def block_html(title: str, s: dict, sub: str = "") -> str:
             cells.append("–" if not m["n"] else f'{_pct(m["team"]["real"], 0)} / {_pct(m["total"]["real"], 0)} <span class="n">({m["n"]})</span>')
         rows.append([lab] + cells)
     out.append("<h3>Copertura reale degli intervalli per lega (squadra / totale, tra parentesi le partite)</h3>" + _table(["Statistica"] + [LEAGUE_NAME[lg] for lg in LEAGUES], rows))
+    out.append(rare_html(s))
     out.append("</section>")
+    return "".join(out)
+
+
+def rare_html(s: dict) -> str:
+    """Calibrazione di parate ed espulsione (previsto contro reale), solo con le partite che hanno le colonne s7-parate-rossi."""
+    r = s.get("rare") or {}
+    sv, rd = r.get("saves") or {"n": 0}, r.get("red") or {"n": 0}
+    if not sv["n"] and not rd["n"]:
+        return "<h3>Parate ed espulsione</h3><p class=\"note\">Nessuna partita giocata con le previsioni di parate ed espulsione (versione s7-parate-rossi): si raccolgono dalle partite emesse dopo il rilascio.</p>"
+    out = ["<h3>Parate ed espulsione (versione s7-parate-rossi)</h3>"]
+    if sv["n"]:
+        rows = [["Parate attese per squadra (casa / ospite)", sv["n"], f'{_num(sv["pred_h"], 2)} / {_num(sv["pred_a"], 2)}', f'{_num(sv["real_h"], 2)} / {_num(sv["real_a"], 2)}', "–"]]
+        for ln, v in SV_LINES:
+            m = sv["lines"].get(ln)
+            if m:
+                rows.append([f'Over {str(v).replace(".", ",")} parate (casa e ospite)', m["n"], _pct(m["pred"]), _pct(m["real"]), f'{100 * (m["pred"] - m["real"]):+.1f}'.replace(".", ",") + " pp"])
+        out.append(_table(["Parate", "Partite", "Previsto", "Reale", "Previsto − reale"], rows)
+                   + '<p class="note">Parate = tiri in porta dell\'avversario meno gol dell\'avversario (football-data.co.uk; gli autogol non sono separabili). Calibrazione validata nel backtest: linee entro 1 punto.</p>')
+    if rd["n"]:
+        out.append(_table(["Espulsione (stima indicativa)", "Partite", "Probabilità prevista di almeno un rosso", "Frequenza reale", "Previsto − reale"],
+                          [["Almeno un rosso nella partita", rd["n"], _pct(rd["pred"]), _pct(rd["real"]), f'{100 * (rd["pred"] - rd["real"]):+.1f}'.replace(".", ",") + " pp"]])
+                   + '<p class="note">Evento raro: con poche partite la frequenza reale è molto rumorosa (errore standard di circa 4 punti su 100 partite).</p>')
+        rows, flagged = [], []
+        for lg in LEAGUES:
+            m = (((s.get("by_league") or {}).get(lg) or {}).get("rare") or {}).get("red") or {"n": 0}
+            if not m["n"]:
+                continue
+            gap = m["pred"] - m["real"]
+            alert = m["n"] >= RED_ALERT_N and abs(gap) > RED_ALERT_GAP
+            if alert:
+                flagged.append(f'{LEAGUE_NAME[lg]} ({100 * gap:+.1f} pp su {m["n"]} partite)'.replace(".", ","))
+            cell = f'<b style="color:var(--red)">{100 * gap:+.1f} pp</b>'.replace(".", ",") if alert else f'{100 * gap:+.1f} pp'.replace(".", ",")
+            rows.append([LEAGUE_NAME[lg], m["n"], _pct(m["pred"]), _pct(m["real"]), cell, "<b>da verificare</b>" if alert else ""])
+        if flagged:
+            out.append('<div class="warn"><b>Espulsioni: scarto oltre 2 punti</b> (dopo almeno ' + str(RED_ALERT_N) + ' partite): ' + "; ".join(flagged)
+                       + '. La probabilità di espulsione prevista per queste leghe si discosta dalla frequenza reale di più di 2 punti: da verificare.</div>')
+        if rows:
+            out.append(_table(["Espulsione per lega", "Partite", "Prevista", "Reale", "Previsto − reale", "Segnalazione"], rows)
+                       + f'<p class="note">Segnalazione se lo scarto supera {int(RED_ALERT_GAP * 100)} punti dopo almeno {RED_ALERT_N} partite della lega con previsione s7. Nel backtest 2022/23-2025/26 la Premier League era a +2,0 punti e la Ligue 1 a +1,9 (previsto sopra il reale).</p>')
     return "".join(out)
 
 

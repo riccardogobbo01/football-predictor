@@ -77,8 +77,11 @@ LEGACY_MODEL_VERSION = "v5-pre-eloodds"
 # s2-arbitro: modello dei gialli con effetto arbitro (regressore log R, k=20). s3-gap: tiri e tiri in porta con GAP ratings, nuovo
 # modello dei falli con arbitro, copula per i mercati «chi ne fa di più», primo tempo. s4-intervalli: intervalli per squadra e totale
 # di tutte le statistiche (valori consecutivi più probabili, con la probabilità reale) e dispersione separata per casa e ospite sui tiri. Righe di history.csv precedenti = s1-base / s2-arbitro.
-STATS_VERSION = "s6-arbitro-decay"
+# s7-parate-rossi (round 14/14b, rilascio locale): tiri in porta dello scenario condizionati ai gol (T2), parate attese e linee 1,5-4,5 per squadra, probabilita' di espulsione (modello C2, predictions/reds.py, stima indicativa).
+STATS_VERSION = "s7-parate-rossi"
 LEGACY_STATS_VERSION = "s1-base"
+# Versione di MyCombo (simulatore e catalogo): mc1 = tiri in porta di produzione senza vincolo sui gol; mc2 = T2 + parate + espulsione (docs/mycombo_history.csv, colonna mc_version)
+MYCOMBO_VERSION = "mc2-t2-rossi"
 # GAP ratings (Wheatcroft) dei modelli dei tiri e dei tiri in porta: (eta, gamma) scelti sulle sole stagioni di validazione (round 6, fase 1: backtest/round6_parts/GAP2.md)
 GAP_PARAMS = {"tiri": (0.10, 1.0), "sot": (0.05, 1.0)}
 # Livello stagionale dinamico delle statistiche (s5-livello): (H = emivita in settimane, k = pseudo-partite di shrinkage verso 1) per statistica,
