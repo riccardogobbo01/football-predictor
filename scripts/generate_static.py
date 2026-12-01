@@ -760,6 +760,7 @@ def generate_html(leagues_data: dict, generated_at: str, mon: dict) -> str:
     )
 
     monitor_html = _monitor_html(mon)
+    mcmeta_js = json.dumps({"mc": mycombo.VERSION, "sv": STATS_VERSION, "at": generated_at}, ensure_ascii=False)      # versioni e data di emissione per «Copia per archivio» (scripts/quotes.py)
     generated_iso = generated_at.replace(" UTC", "").replace(" ", "T") + ":00Z"      # per l'avviso di previsioni vecchie (JS)
 
     # Costruisci i tab buttons
@@ -800,7 +801,7 @@ def generate_html(leagues_data: dict, generated_at: str, mon: dict) -> str:
 
             fid = f"{lk}-{i}"
             round_label = fix.get("stage") or f"Giornata {fix['matchday']}"
-            fx_data[fid] = {"league": ld["name"], "flag": ld["flag"], "date": fix["date"], "time": fix["time"],
+            fx_data[fid] = {"lk": lk, "league": ld["name"], "flag": ld["flag"], "date": fix["date"], "time": fix["time"],
                             "matchday": fix["matchday"], "round": round_label,
                             "home": fix["home"], "away": fix["away"],
                             "pred": pred, "market": fix.get("market"), "stats": fix.get("expected_stats"), "combo": fix.get("mycombo"), "rare": fix.get("rare"),
@@ -1313,6 +1314,7 @@ try {{
   if (saved) document.documentElement.setAttribute('data-theme', saved);
 }} catch(e) {{}}
 </script>
+<script>var MCMETA = {mcmeta_js};</script>
 <script>{MYCOMBO_JS}</script>
 <script>{PANEL_JS}</script>
 </body>

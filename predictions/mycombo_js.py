@@ -24,6 +24,24 @@ var MCCORE = (function () {
     return "";
   }
 
+  // codice testuale di una giocata (catalogo di MyCombo): res:0,1 · htres:2 · gtot:over:2.5 · btts:1 · htou:1.5 · team:par:c:over:2.5 · tot:gialli:under:3.5 · red:1
+  function code(s) {
+    var k = s[0];
+    if (k === "res" || k === "htres") { return k + ":" + s[1].join(","); }
+    if (k === "gtot") { return "gtot:" + s[1] + ":" + s[2]; }
+    if (k === "btts") { return "btts:" + (s[1] ? 1 : 0); }
+    if (k === "htou") { return "htou:" + s[1]; }
+    if (k === "team") { return "team:" + s[1] + ":" + s[2] + ":" + s[3] + ":" + s[4]; }
+    if (k === "tot") { return "tot:" + s[1] + ":" + s[2] + ":" + s[3]; }
+    if (k === "red") { return "red:" + (s[1] ? 1 : 0); }
+    return "";
+  }
+  // riga per l'archivio delle quote (scripts/quotes.py add): JSON su una riga; nessun dato personale, nessuna chiamata di rete
+  function archiveLine(meta, f, specs, st) {
+    return JSON.stringify({ v: 1, id: f.lk + "|" + f.date + "|" + f.home + "|" + f.away, ko: f.date + " " + f.time, legs: specs.map(code), p: +st.p.toFixed(5),
+      fair: st.cnt ? +(1 / st.p).toFixed(3) : null, n: st.n, mc: meta.mc || "", sv: meta.sv || "", at: meta.at || "" });
+  }
+
   // funzione (dati, offset della riga) -> bool, per una giocata; i dati sono righe di NCOL byte (uno scenario per riga)
   function legFn(s) {
     var k = s[0], set, col;
@@ -88,7 +106,7 @@ var MCCORE = (function () {
     return { ev: p * odds - 1, margin: (1 / p) / odds - 1, fair: 1 / p };
   }
 
-  return { NCOL: NCOL, COL: COL, label: label, legFn: legFn, decode: decode, stats: stats, parseOdds: parseOdds, ev: ev, n1: n1 };
+  return { NCOL: NCOL, COL: COL, label: label, code: code, archiveLine: archiveLine, legFn: legFn, decode: decode, stats: stats, parseOdds: parseOdds, ev: ev, n1: n1 };
 })();
 if (typeof module !== "undefined") { module.exports = MCCORE; }
 '''
@@ -198,6 +216,7 @@ var MCUI = (function () {
     }).join("");
     if (S.legs.length < 2) { out.innerHTML = '<div class="pn-note">Aggiungi almeno 2 giocate (massimo 6).</div>'; return; }
     var st = M.stats(S.legs, S.data, S.n), html = "";
+    S.last = st;
     if (st.bad.length) {
       html += '<div class="mc-bad"><b>Giocate incompatibili: probabilità zero.</b> ' + st.bad.map(function (b) {
         return '«' + esc(lab(S.legs[b[0]], h, a)) + '» e «' + esc(lab(S.legs[b[1]], h, a)) + '» non possono verificarsi insieme';
@@ -211,6 +230,7 @@ var MCUI = (function () {
     html += '<div class="pn-note">Singole: ' + st.per.map(function (p, i) { return esc(lab(S.legs[i], h, a)) + ' ' + pc(p); }).join(" · ") +
       '. Stima su ' + S.n.toLocaleString("it-IT") + ' scenari (errore standard fino a ±' + (50 / Math.sqrt(S.n)).toFixed(1).replace(".", ",") + ' punti).</div>';
     html += '<div class="mc-ev">' + (st.cnt ? evHtml(st.p, box.querySelector(".mc-odds").value) : "") + '</div>';
+    if (st.cnt) { html += '<div class="mc-arch"><button type="button" class="mc-copy">Copia per archivio</button> <span class="mc-copied"></span></div>'; }
     out.innerHTML = html;
   }
 
@@ -235,9 +255,25 @@ var MCUI = (function () {
     });
   }
 
+  function copyText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) { return navigator.clipboard.writeText(txt); }
+    return new Promise(function (res, rej) {
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { if (document.execCommand("copy")) { res(); } else { rej(new Error("copy")); } } catch (err) { rej(err); }
+      document.body.removeChild(ta);
+    });
+  }
   function onClick(e) {
     var t = e.target, box = t.closest ? t.closest(".mc-compose") : null;
     if (!box) { return; }
+    if (t.classList.contains("mc-copy")) {
+      var line = M.archiveLine(window.MCMETA || {}, S.f, S.legs, S.last), tag = box.querySelector(".mc-copied");
+      copyText(line).then(function () { tag.textContent = "Riga copiata negli appunti (nessun dato inviato)."; })
+        .catch(function () { tag.innerHTML = 'Copia automatica non riuscita (permessi del browser): seleziona la riga qui sotto e copiala.<textarea class="mc-line" readonly rows="4">' + esc(line) + '</textarea>'; var ta = tag.querySelector("textarea"); ta.focus(); ta.select(); });
+      return;
+    }
     if (t.classList.contains("mc-load")) { load(box, t); return; }
     if (t.classList.contains("mc-addbtn")) {
       var mk = markets(S.f), mid = box.querySelector(".mc-mkt").value, v = {};
@@ -295,6 +331,10 @@ CSS = r'''
 .mc-compose { margin-top: 16px; padding-top: 6px; border-top: 1px solid var(--border); }
 .mc-load, .mc-addbtn { background: var(--accent); color: #0d1117; border: 0; border-radius: 8px; padding: 7px 12px; font-weight: 700; font-size: .8rem; cursor: pointer; }
 .mc-load:disabled { opacity: .6; cursor: default; }
+.mc-arch { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mc-copy { background: var(--card); color: var(--text); border: 1px solid var(--accent); border-radius: 8px; padding: 6px 10px; font-weight: 700; font-size: .78rem; cursor: pointer; }
+.mc-copied { font-size: .72rem; color: var(--muted); word-break: break-all; }
+.mc-line { width: 100%; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px; font: .72rem monospace; margin-top: 4px; }
 .mc-add { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
 .mc-fields { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 .mc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }

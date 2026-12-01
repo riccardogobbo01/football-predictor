@@ -137,6 +137,12 @@ del primo tempo previsti e reali, e `stats_version` (`config.STATS_VERSION`, sep
   contro reale); `scripts/backfill_issued.py` la ricostruisce dalle copie di `predictions.json` in git per le righe precedenti.
 - `python -I -X utf8 backtest/run_round6_prod.py` riproduce con il codice di produzione i risultati della fase 1 del round 6.
 
+- **Archivio quote MyCombo** (round 20, `backtest/round20_parts/prereg.md`; solo locale, nessuno scraping dei bookmaker, la produzione non cambia): in «componi tu» il pulsante **Copia per archivio** copia negli appunti una riga JSON
+  (id partita `lega|data|casa|ospite`, gambe come codici del catalogo, probabilita' del modello, quota equa, `mc_version`, `STATS_VERSION`, data/ora dell'emissione; nessun dato personale, nessuna chiamata di rete).
+  `python scripts/quotes.py add` (incolla la riga; bookmaker, quota, giocata s/n, puntata facoltativa; piu' bookmaker sulla stessa combo; rifiuta partite gia' iniziate e avvisa se la riga non viene dalle previsioni
+  correnti; backup datato a ogni add), `settle` (chiude con `docs/history.csv` + statistiche reali, stessa `eval_spec` del registro a carta), `report` (data/private/report_quotes.html: margine implicito, EV, vinte contro attese
+  con IC a blocchi settimanali e P&L a carta per famiglia, bookmaker e numero di giocate, verdetto per famiglia solo da 200 combo chiuse, elenco delle combo con EV > 0). Dati in `data/private/` (in `.gitignore`).
+
 ## Regole di sviluppo
 - **The Odds API non va mai chiamata da copie di prova, anteprime locali o script di backtest** (ogni chiamata consuma i 500 crediti mensili del piano gratuito). Prima di lanciare `scripts/generate_static.py` o qualsiasi codice che importi
   `predictions.odds_secondary` fuori da GitHub Actions imposta `ODDS_API_DISABLED=1` (PowerShell: `$env:ODDS_API_DISABLED = "1"`): `odds_secondary.load_key()` restituisce chiave vuota anche se `ODDS_API_KEY` e' nell'ambiente
