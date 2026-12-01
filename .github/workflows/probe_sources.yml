@@ -28,5 +28,5 @@ jobs:
       - name: Understat (stato)
         run: python scripts/understat_status.py || true
 
-      - name: ESPN (una partita: scoreboard + summary)
+      - name: ESPN (una partita, scoreboard e summary)
         run: python scripts/espn_probe.py ci
