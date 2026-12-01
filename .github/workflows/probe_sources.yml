@@ -1,6 +1,6 @@
 name: Probe sources
 
-# Prova manuale (round 13): una sola partita per fonte (FotMob, Sofascore) e lo stato di Understat, per vedere se le richieste funzionano dagli IP di GitHub Actions.
+# Prova manuale (round 13): una sola partita per fonte (FotMob, Sofascore, ESPN) e lo stato di Understat, per vedere se le richieste funzionano dagli IP di GitHub Actions.
 # Nessun dato viene salvato o committato.
 on:
   workflow_dispatch:
@@ -27,3 +27,6 @@ jobs:
 
       - name: Understat (stato)
         run: python scripts/understat_status.py || true
+
+      - name: ESPN (una partita: scoreboard + summary)
+        run: python scripts/espn_probe.py ci
