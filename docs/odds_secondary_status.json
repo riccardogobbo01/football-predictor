@@ -1,9 +1,9 @@
 {
- "at": "2026-12-01 22:51 UTC",
+ "at": "2026-12-02 04:19 UTC",
  "enabled": true,
  "reason": null,
- "used": 34,
- "remaining": 466,
+ "used": 36,
+ "remaining": 464,
  "calls": 2,
  "credits_spent": 2,
  "due": 1,
@@ -12,7 +12,7 @@
  "unmatched": [],
  "waiting_referee": 0,
  "budget_stop": false,
- "rows": 956,
- "matches": 107,
- "results_filled": 11
+ "rows": 968,
+ "matches": 108,
+ "results_filled": 0
 }
