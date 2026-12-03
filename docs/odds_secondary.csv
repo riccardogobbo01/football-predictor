@@ -890,71 +890,71 @@ snapshot_utc,league,match_date,kickoff_utc,home,away,market,line,bookmaker,odds_
 2026-11-30 04:19,premier_league,2026-12-01,2026-12-01 20:00,Coventry City,Ipswich Town,corners,10.0,pinnacle,2.13,1.71,0.44079,0.26815,0.10783,39.7,0,without_xg,11.0
 2026-11-30 04:19,premier_league,2026-12-01,2026-12-01 20:00,Coventry City,Ipswich Town,corners,10.5,pinnacle,2.37,1.56,0.38695,0.26815,0.0,39.7,0,without_xg,11.0
 2026-11-30 04:19,premier_league,2026-12-01,2026-12-01 20:00,Coventry City,Ipswich Town,corners,9.5,mybookieag,1.98,1.74,0.46372,0.37598,0.0,39.7,0,without_xg,11.0
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Liverpool,Sunderland,corners,9.0,pinnacle,1.47,2.61,0.65342,0.5514,0.11675,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Liverpool,Sunderland,corners,9.5,pinnacle,1.66,2.2,0.57604,0.5514,0.0,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Liverpool,Sunderland,corners,10.0,pinnacle,1.85,1.97,0.51685,0.43459,0.11681,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Liverpool,Sunderland,corners,10.5,pinnacle,2.08,1.75,0.4535,0.43459,0.0,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Liverpool,Sunderland,corners,11.0,pinnacle,2.4,1.55,0.38216,0.32698,0.10761,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Hull City,Nottingham,cards,3.5,mybookieag,1.74,1.99,0.53754,0.5849,0.0,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Hull City,Nottingham,corners,9.5,mybookieag,1.84,1.87,0.50454,0.47851,0.0,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Hull City,Nottingham,corners,8.5,pinnacle,1.53,2.44,0.62583,0.60077,0.0,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Hull City,Nottingham,corners,9.0,pinnacle,1.68,2.18,0.57009,0.47851,0.12225,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Hull City,Nottingham,corners,9.5,pinnacle,1.92,1.92,0.5,0.47851,0.0,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Hull City,Nottingham,corners,10.0,pinnacle,2.15,1.69,0.43491,0.36271,0.11581,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Hull City,Nottingham,corners,10.5,pinnacle,2.38,1.56,0.38614,0.36271,0.0,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Chelsea,Crystal Palace,corners,9.0,pinnacle,1.49,2.55,0.64403,0.549,0.11699,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Chelsea,Crystal Palace,corners,9.5,pinnacle,1.69,2.16,0.56612,0.549,0.0,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Chelsea,Crystal Palace,corners,10.0,pinnacle,1.89,1.94,0.50697,0.43216,0.11684,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Chelsea,Crystal Palace,corners,10.5,pinnacle,2.11,1.72,0.44479,0.43216,0.0,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Chelsea,Crystal Palace,corners,11.0,pinnacle,2.44,1.53,0.37417,0.32471,0.10744,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Man City,Leeds United,cards,4.5,mybookieag,2.16,1.62,0.4196,0.35796,0.0,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Man City,Leeds United,corners,9.5,mybookieag,1.72,2.0,0.54243,0.53476,0.0,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Man City,Leeds United,corners,9.0,pinnacle,1.57,2.35,0.60906,0.53476,0.11833,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Man City,Leeds United,corners,9.5,pinnacle,1.79,2.02,0.53265,0.53476,0.0,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Man City,Leeds United,corners,10.0,pinnacle,2.02,1.81,0.47062,0.41783,0.11693,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Man City,Leeds United,corners,10.5,pinnacle,2.25,1.63,0.41302,0.41783,0.0,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Man City,Leeds United,corners,11.0,pinnacle,2.63,1.46,0.34251,0.31144,0.10639,39.2,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Aston Villa,Everton,corners,9.0,pinnacle,1.49,2.56,0.64469,0.54521,0.11736,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Aston Villa,Everton,corners,9.5,pinnacle,1.68,2.17,0.56908,0.54521,0.0,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Aston Villa,Everton,corners,10.0,pinnacle,1.88,1.95,0.50975,0.42833,0.11688,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Aston Villa,Everton,corners,10.5,pinnacle,2.09,1.74,0.45061,0.42833,0.0,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Aston Villa,Everton,corners,11.0,pinnacle,2.4,1.55,0.38216,0.32115,0.10717,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Brentford,Arsenal,cards,3.5,mybookieag,1.84,1.86,0.50305,0.59771,0.0,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Brentford,Arsenal,corners,9.5,mybookieag,1.85,1.85,0.5,0.47657,0.0,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Brentford,Arsenal,corners,8.5,pinnacle,1.53,2.45,0.62658,0.59892,0.0,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Brentford,Arsenal,corners,9.0,pinnacle,1.67,2.18,0.57206,0.47657,0.12235,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Brentford,Arsenal,corners,9.5,pinnacle,1.91,1.92,0.50139,0.47657,0.0,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Brentford,Arsenal,corners,10.0,pinnacle,2.14,1.7,0.43786,0.36084,0.11572,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Brentford,Arsenal,corners,10.5,pinnacle,2.38,1.56,0.38614,0.36084,0.0,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Newcastle,Man United,cards,4.5,mybookieag,1.8,1.91,0.51665,0.49652,0.0,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Newcastle,Man United,corners,10.5,mybookieag,1.98,1.74,0.46372,0.46774,0.0,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Newcastle,Man United,corners,9.5,pinnacle,1.61,2.27,0.59311,0.58372,0.0,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Newcastle,Man United,corners,10.0,pinnacle,1.78,2.04,0.53672,0.46774,0.11599,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Newcastle,Man United,corners,10.5,pinnacle,2.01,1.82,0.47344,0.46774,0.0,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Newcastle,Man United,corners,11.0,pinnacle,2.27,1.62,0.40906,0.35828,0.10946,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Newcastle,Man United,corners,11.5,pinnacle,2.51,1.5,0.36138,0.35828,0.0,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Bournemouth,Brighton Hove,cards,4.5,mybookieag,1.85,1.85,0.5,0.53656,0.0,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Bournemouth,Brighton Hove,corners,9.5,mybookieag,1.8,1.91,0.51665,0.53372,0.0,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Bournemouth,Brighton Hove,corners,8.5,pinnacle,1.47,2.61,0.65342,0.65215,0.0,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Bournemouth,Brighton Hove,corners,9.0,pinnacle,1.6,2.32,0.5997,0.53372,0.11842,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Bournemouth,Brighton Hove,corners,9.5,pinnacle,1.83,2.0,0.52375,0.53372,0.0,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Bournemouth,Brighton Hove,corners,10.0,pinnacle,2.03,1.78,0.46448,0.41679,0.11693,39.9,0,without_xg,
-2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Bournemouth,Brighton Hove,corners,10.5,pinnacle,2.24,1.62,0.41181,0.41679,0.0,39.9,0,without_xg,
-2026-12-01 04:19,la_liga,2026-12-02,2026-12-02 18:00,Real Sociedad,Real Madrid,corners,9.5,pinnacle,1.57,2.34,0.60823,0.53369,0.0,37.7,0,without_xg,
-2026-12-01 04:19,la_liga,2026-12-02,2026-12-02 18:00,Real Sociedad,Real Madrid,corners,10.0,pinnacle,1.73,2.09,0.55118,0.41676,0.11693,37.7,0,without_xg,
-2026-12-01 04:19,la_liga,2026-12-02,2026-12-02 18:00,Real Sociedad,Real Madrid,corners,10.5,pinnacle,1.96,1.86,0.48596,0.41676,0.0,37.7,0,without_xg,
-2026-12-01 04:19,la_liga,2026-12-02,2026-12-02 18:00,Real Sociedad,Real Madrid,corners,11.0,pinnacle,2.22,1.65,0.42,0.31045,0.1063,37.7,0,without_xg,
-2026-12-01 04:19,la_liga,2026-12-02,2026-12-02 18:00,Real Sociedad,Real Madrid,corners,11.5,pinnacle,2.47,1.52,0.36942,0.31045,0.0,37.7,0,without_xg,
-2026-12-01 22:51,la_liga,2026-12-02,2026-12-02 20:30,Barça,Atleti,cards,3.5,pinnacle,1.47,2.57,0.65085,0.60773,0.0,21.6,0,without_xg,
-2026-12-01 22:51,la_liga,2026-12-02,2026-12-02 20:30,Barça,Atleti,cards,4.0,pinnacle,1.67,2.17,0.57105,0.41351,0.19422,21.6,0,without_xg,
-2026-12-01 22:51,la_liga,2026-12-02,2026-12-02 20:30,Barça,Atleti,cards,4.5,pinnacle,2.03,1.79,0.46614,0.41351,0.0,21.6,0,without_xg,
-2026-12-01 22:51,la_liga,2026-12-02,2026-12-02 20:30,Barça,Atleti,cards,5.0,pinnacle,2.55,1.5,0.35864,0.2497,0.16381,21.6,0,without_xg,
-2026-12-01 22:51,la_liga,2026-12-02,2026-12-02 20:30,Barça,Atleti,cards,5.5,pinnacle,2.97,1.36,0.29301,0.2497,0.0,21.6,0,without_xg,
-2026-12-01 22:51,la_liga,2026-12-02,2026-12-02 20:30,Barça,Atleti,corners,8.5,pinnacle,1.47,2.32,0.63243,0.67772,0.0,21.6,0,without_xg,
-2026-12-01 22:51,la_liga,2026-12-02,2026-12-02 20:30,Barça,Atleti,corners,9.0,pinnacle,1.59,2.09,0.57969,0.56208,0.11564,21.6,0,without_xg,
-2026-12-01 22:51,la_liga,2026-12-02,2026-12-02 20:30,Barça,Atleti,corners,9.5,pinnacle,1.83,1.89,0.50901,0.56208,0.0,21.6,0,without_xg,
-2026-12-01 22:51,la_liga,2026-12-02,2026-12-02 20:30,Barça,Atleti,corners,10.0,pinnacle,2.02,1.64,0.43936,0.44545,0.11663,21.6,0,without_xg,
-2026-12-01 22:51,la_liga,2026-12-02,2026-12-02 20:30,Barça,Atleti,corners,10.5,pinnacle,2.25,1.5,0.38197,0.44545,0.0,21.6,0,without_xg,
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Liverpool,Sunderland,corners,9.0,pinnacle,1.47,2.61,0.65342,0.5514,0.11675,39.2,0,without_xg,12.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Liverpool,Sunderland,corners,9.5,pinnacle,1.66,2.2,0.57604,0.5514,0.0,39.2,0,without_xg,12.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Liverpool,Sunderland,corners,10.0,pinnacle,1.85,1.97,0.51685,0.43459,0.11681,39.2,0,without_xg,12.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Liverpool,Sunderland,corners,10.5,pinnacle,2.08,1.75,0.4535,0.43459,0.0,39.2,0,without_xg,12.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Liverpool,Sunderland,corners,11.0,pinnacle,2.4,1.55,0.38216,0.32698,0.10761,39.2,0,without_xg,12.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Hull City,Nottingham,cards,3.5,mybookieag,1.74,1.99,0.53754,0.5849,0.0,39.2,0,without_xg,4.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Hull City,Nottingham,corners,9.5,mybookieag,1.84,1.87,0.50454,0.47851,0.0,39.2,0,without_xg,10.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Hull City,Nottingham,corners,8.5,pinnacle,1.53,2.44,0.62583,0.60077,0.0,39.2,0,without_xg,10.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Hull City,Nottingham,corners,9.0,pinnacle,1.68,2.18,0.57009,0.47851,0.12225,39.2,0,without_xg,10.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Hull City,Nottingham,corners,9.5,pinnacle,1.92,1.92,0.5,0.47851,0.0,39.2,0,without_xg,10.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Hull City,Nottingham,corners,10.0,pinnacle,2.15,1.69,0.43491,0.36271,0.11581,39.2,0,without_xg,10.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Hull City,Nottingham,corners,10.5,pinnacle,2.38,1.56,0.38614,0.36271,0.0,39.2,0,without_xg,10.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Chelsea,Crystal Palace,corners,9.0,pinnacle,1.49,2.55,0.64403,0.549,0.11699,39.2,0,without_xg,13.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Chelsea,Crystal Palace,corners,9.5,pinnacle,1.69,2.16,0.56612,0.549,0.0,39.2,0,without_xg,13.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Chelsea,Crystal Palace,corners,10.0,pinnacle,1.89,1.94,0.50697,0.43216,0.11684,39.2,0,without_xg,13.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Chelsea,Crystal Palace,corners,10.5,pinnacle,2.11,1.72,0.44479,0.43216,0.0,39.2,0,without_xg,13.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Chelsea,Crystal Palace,corners,11.0,pinnacle,2.44,1.53,0.37417,0.32471,0.10744,39.2,0,without_xg,13.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Man City,Leeds United,cards,4.5,mybookieag,2.16,1.62,0.4196,0.35796,0.0,39.2,0,without_xg,0.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Man City,Leeds United,corners,9.5,mybookieag,1.72,2.0,0.54243,0.53476,0.0,39.2,0,without_xg,10.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Man City,Leeds United,corners,9.0,pinnacle,1.57,2.35,0.60906,0.53476,0.11833,39.2,0,without_xg,10.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Man City,Leeds United,corners,9.5,pinnacle,1.79,2.02,0.53265,0.53476,0.0,39.2,0,without_xg,10.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Man City,Leeds United,corners,10.0,pinnacle,2.02,1.81,0.47062,0.41783,0.11693,39.2,0,without_xg,10.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Man City,Leeds United,corners,10.5,pinnacle,2.25,1.63,0.41302,0.41783,0.0,39.2,0,without_xg,10.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 19:30,Man City,Leeds United,corners,11.0,pinnacle,2.63,1.46,0.34251,0.31144,0.10639,39.2,0,without_xg,10.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Aston Villa,Everton,corners,9.0,pinnacle,1.49,2.56,0.64469,0.54521,0.11736,39.9,0,without_xg,15.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Aston Villa,Everton,corners,9.5,pinnacle,1.68,2.17,0.56908,0.54521,0.0,39.9,0,without_xg,15.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Aston Villa,Everton,corners,10.0,pinnacle,1.88,1.95,0.50975,0.42833,0.11688,39.9,0,without_xg,15.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Aston Villa,Everton,corners,10.5,pinnacle,2.09,1.74,0.45061,0.42833,0.0,39.9,0,without_xg,15.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Aston Villa,Everton,corners,11.0,pinnacle,2.4,1.55,0.38216,0.32115,0.10717,39.9,0,without_xg,15.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Brentford,Arsenal,cards,3.5,mybookieag,1.84,1.86,0.50305,0.59771,0.0,39.9,0,without_xg,3.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Brentford,Arsenal,corners,9.5,mybookieag,1.85,1.85,0.5,0.47657,0.0,39.9,0,without_xg,6.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Brentford,Arsenal,corners,8.5,pinnacle,1.53,2.45,0.62658,0.59892,0.0,39.9,0,without_xg,6.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Brentford,Arsenal,corners,9.0,pinnacle,1.67,2.18,0.57206,0.47657,0.12235,39.9,0,without_xg,6.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Brentford,Arsenal,corners,9.5,pinnacle,1.91,1.92,0.50139,0.47657,0.0,39.9,0,without_xg,6.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Brentford,Arsenal,corners,10.0,pinnacle,2.14,1.7,0.43786,0.36084,0.11572,39.9,0,without_xg,6.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Brentford,Arsenal,corners,10.5,pinnacle,2.38,1.56,0.38614,0.36084,0.0,39.9,0,without_xg,6.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Newcastle,Man United,cards,4.5,mybookieag,1.8,1.91,0.51665,0.49652,0.0,39.9,0,without_xg,6.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Newcastle,Man United,corners,10.5,mybookieag,1.98,1.74,0.46372,0.46774,0.0,39.9,0,without_xg,7.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Newcastle,Man United,corners,9.5,pinnacle,1.61,2.27,0.59311,0.58372,0.0,39.9,0,without_xg,7.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Newcastle,Man United,corners,10.0,pinnacle,1.78,2.04,0.53672,0.46774,0.11599,39.9,0,without_xg,7.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Newcastle,Man United,corners,10.5,pinnacle,2.01,1.82,0.47344,0.46774,0.0,39.9,0,without_xg,7.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Newcastle,Man United,corners,11.0,pinnacle,2.27,1.62,0.40906,0.35828,0.10946,39.9,0,without_xg,7.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Newcastle,Man United,corners,11.5,pinnacle,2.51,1.5,0.36138,0.35828,0.0,39.9,0,without_xg,7.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Bournemouth,Brighton Hove,cards,4.5,mybookieag,1.85,1.85,0.5,0.53656,0.0,39.9,0,without_xg,3.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Bournemouth,Brighton Hove,corners,9.5,mybookieag,1.8,1.91,0.51665,0.53372,0.0,39.9,0,without_xg,8.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Bournemouth,Brighton Hove,corners,8.5,pinnacle,1.47,2.61,0.65342,0.65215,0.0,39.9,0,without_xg,8.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Bournemouth,Brighton Hove,corners,9.0,pinnacle,1.6,2.32,0.5997,0.53372,0.11842,39.9,0,without_xg,8.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Bournemouth,Brighton Hove,corners,9.5,pinnacle,1.83,2.0,0.52375,0.53372,0.0,39.9,0,without_xg,8.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Bournemouth,Brighton Hove,corners,10.0,pinnacle,2.03,1.78,0.46448,0.41679,0.11693,39.9,0,without_xg,8.0
+2026-12-01 04:19,premier_league,2026-12-02,2026-12-02 20:15,Bournemouth,Brighton Hove,corners,10.5,pinnacle,2.24,1.62,0.41181,0.41679,0.0,39.9,0,without_xg,8.0
+2026-12-01 04:19,la_liga,2026-12-02,2026-12-02 18:00,Real Sociedad,Real Madrid,corners,9.5,pinnacle,1.57,2.34,0.60823,0.53369,0.0,37.7,0,without_xg,16.0
+2026-12-01 04:19,la_liga,2026-12-02,2026-12-02 18:00,Real Sociedad,Real Madrid,corners,10.0,pinnacle,1.73,2.09,0.55118,0.41676,0.11693,37.7,0,without_xg,16.0
+2026-12-01 04:19,la_liga,2026-12-02,2026-12-02 18:00,Real Sociedad,Real Madrid,corners,10.5,pinnacle,1.96,1.86,0.48596,0.41676,0.0,37.7,0,without_xg,16.0
+2026-12-01 04:19,la_liga,2026-12-02,2026-12-02 18:00,Real Sociedad,Real Madrid,corners,11.0,pinnacle,2.22,1.65,0.42,0.31045,0.1063,37.7,0,without_xg,16.0
+2026-12-01 04:19,la_liga,2026-12-02,2026-12-02 18:00,Real Sociedad,Real Madrid,corners,11.5,pinnacle,2.47,1.52,0.36942,0.31045,0.0,37.7,0,without_xg,16.0
+2026-12-01 22:51,la_liga,2026-12-02,2026-12-02 20:30,Barça,Atleti,cards,3.5,pinnacle,1.47,2.57,0.65085,0.60773,0.0,21.6,0,without_xg,5.0
+2026-12-01 22:51,la_liga,2026-12-02,2026-12-02 20:30,Barça,Atleti,cards,4.0,pinnacle,1.67,2.17,0.57105,0.41351,0.19422,21.6,0,without_xg,5.0
+2026-12-01 22:51,la_liga,2026-12-02,2026-12-02 20:30,Barça,Atleti,cards,4.5,pinnacle,2.03,1.79,0.46614,0.41351,0.0,21.6,0,without_xg,5.0
+2026-12-01 22:51,la_liga,2026-12-02,2026-12-02 20:30,Barça,Atleti,cards,5.0,pinnacle,2.55,1.5,0.35864,0.2497,0.16381,21.6,0,without_xg,5.0
+2026-12-01 22:51,la_liga,2026-12-02,2026-12-02 20:30,Barça,Atleti,cards,5.5,pinnacle,2.97,1.36,0.29301,0.2497,0.0,21.6,0,without_xg,5.0
+2026-12-01 22:51,la_liga,2026-12-02,2026-12-02 20:30,Barça,Atleti,corners,8.5,pinnacle,1.47,2.32,0.63243,0.67772,0.0,21.6,0,without_xg,12.0
+2026-12-01 22:51,la_liga,2026-12-02,2026-12-02 20:30,Barça,Atleti,corners,9.0,pinnacle,1.59,2.09,0.57969,0.56208,0.11564,21.6,0,without_xg,12.0
+2026-12-01 22:51,la_liga,2026-12-02,2026-12-02 20:30,Barça,Atleti,corners,9.5,pinnacle,1.83,1.89,0.50901,0.56208,0.0,21.6,0,without_xg,12.0
+2026-12-01 22:51,la_liga,2026-12-02,2026-12-02 20:30,Barça,Atleti,corners,10.0,pinnacle,2.02,1.64,0.43936,0.44545,0.11663,21.6,0,without_xg,12.0
+2026-12-01 22:51,la_liga,2026-12-02,2026-12-02 20:30,Barça,Atleti,corners,10.5,pinnacle,2.25,1.5,0.38197,0.44545,0.0,21.6,0,without_xg,12.0
 2026-12-02 04:19,premier_league,2026-12-03,2026-12-03 20:00,Tottenham,Fulham,cards,3.5,mybookieag,1.65,2.12,0.5699,0.66852,0.0,39.7,0,without_xg,
 2026-12-02 04:19,premier_league,2026-12-03,2026-12-03 20:00,Tottenham,Fulham,corners,10.5,mybookieag,1.84,1.86,0.50305,0.46801,0.0,39.7,0,without_xg,
 2026-12-02 04:19,premier_league,2026-12-03,2026-12-03 20:00,Tottenham,Fulham,cards,3.0,pinnacle,1.36,3.03,0.70964,0.66852,0.16504,39.7,0,without_xg,
@@ -967,3 +967,29 @@ snapshot_utc,league,match_date,kickoff_utc,home,away,market,line,bookmaker,odds_
 2026-12-02 04:19,premier_league,2026-12-03,2026-12-03 20:00,Tottenham,Fulham,corners,10.5,pinnacle,1.87,1.96,0.51255,0.46801,0.0,39.7,0,without_xg,
 2026-12-02 04:19,premier_league,2026-12-03,2026-12-03 20:00,Tottenham,Fulham,corners,11.0,pinnacle,2.08,1.74,0.45173,0.35854,0.10947,39.7,0,without_xg,
 2026-12-02 04:19,premier_league,2026-12-03,2026-12-03 20:00,Tottenham,Fulham,corners,11.5,pinnacle,2.31,1.59,0.39891,0.35854,0.0,39.7,0,without_xg,
+2026-12-03 04:00,serie_a,2026-12-04,2026-12-04 19:45,Bologna,Roma,corners,8.0,pinnacle,1.44,2.68,0.66632,0.54177,0.12498,39.7,1,without_xg,
+2026-12-03 04:00,serie_a,2026-12-04,2026-12-04 19:45,Bologna,Roma,corners,8.5,pinnacle,1.64,2.25,0.58488,0.54177,0.0,39.7,1,without_xg,
+2026-12-03 04:00,serie_a,2026-12-04,2026-12-04 19:45,Bologna,Roma,corners,9.0,pinnacle,1.81,2.01,0.52816,0.41785,0.12392,39.7,1,without_xg,
+2026-12-03 04:00,serie_a,2026-12-04,2026-12-04 19:45,Bologna,Roma,corners,9.5,pinnacle,2.03,1.78,0.46448,0.41785,0.0,39.7,1,without_xg,
+2026-12-03 04:00,serie_a,2026-12-04,2026-12-04 19:45,Bologna,Roma,corners,10.0,pinnacle,2.32,1.58,0.39578,0.30584,0.11201,39.7,1,without_xg,
+2026-12-03 04:00,serie_a,2026-12-04,2026-12-04 19:45,Bologna,Roma,corners,9.5,mybookieag,1.97,1.75,0.46678,0.41785,0.0,39.7,1,without_xg,
+2026-12-03 04:00,bundesliga,2026-12-04,2026-12-04 19:30,Bayern,SC Paderborn,corners,9.5,pinnacle,1.49,2.52,0.64199,0.65334,0.0,39.5,0,without_xg,
+2026-12-03 04:00,bundesliga,2026-12-04,2026-12-04 19:30,Bayern,SC Paderborn,corners,10.0,pinnacle,1.62,2.25,0.58912,0.54194,0.1114,39.5,0,without_xg,
+2026-12-03 04:00,bundesliga,2026-12-04,2026-12-04 19:30,Bayern,SC Paderborn,corners,10.5,pinnacle,1.85,1.96,0.51555,0.54194,0.0,39.5,0,without_xg,
+2026-12-03 04:00,bundesliga,2026-12-04,2026-12-04 19:30,Bayern,SC Paderborn,corners,11.0,pinnacle,2.07,1.73,0.45107,0.4311,0.11084,39.5,0,without_xg,
+2026-12-03 04:00,bundesliga,2026-12-04,2026-12-04 19:30,Bayern,SC Paderborn,corners,11.5,pinnacle,2.32,1.57,0.39345,0.4311,0.0,39.5,0,without_xg,
+2026-12-03 04:00,la_liga,2026-12-04,2026-12-04 20:00,Alavés,Espanyol,corners,8.5,pinnacle,1.52,2.48,0.6313,0.62944,0.0,40.0,0,without_xg,
+2026-12-03 04:00,la_liga,2026-12-04,2026-12-04 20:00,Alavés,Espanyol,corners,9.0,pinnacle,1.65,2.21,0.57904,0.50904,0.1204,40.0,0,without_xg,
+2026-12-03 04:00,la_liga,2026-12-04,2026-12-04 20:00,Alavés,Espanyol,corners,9.5,pinnacle,1.88,1.94,0.50842,0.50904,0.0,40.0,0,without_xg,
+2026-12-03 04:00,la_liga,2026-12-04,2026-12-04 20:00,Alavés,Espanyol,corners,10.0,pinnacle,2.12,1.71,0.44186,0.39234,0.11671,40.0,0,without_xg,
+2026-12-03 04:00,la_liga,2026-12-04,2026-12-04 20:00,Alavés,Espanyol,corners,10.5,pinnacle,2.36,1.56,0.38776,0.39234,0.0,40.0,0,without_xg,
+2026-12-03 04:00,ligue_1,2026-12-04,2026-12-04 19:45,Toulouse,PSG,cards,2.0,pinnacle,1.23,3.97,0.79071,0.60489,0.21427,39.7,0,without_xg,
+2026-12-03 04:00,ligue_1,2026-12-04,2026-12-04 19:45,Toulouse,PSG,cards,2.5,pinnacle,1.56,2.4,0.61544,0.60489,0.0,39.7,0,without_xg,
+2026-12-03 04:00,ligue_1,2026-12-04,2026-12-04 19:45,Toulouse,PSG,cards,3.0,pinnacle,1.87,1.95,0.51122,0.38148,0.22341,39.7,0,without_xg,
+2026-12-03 04:00,ligue_1,2026-12-04,2026-12-04 19:45,Toulouse,PSG,cards,3.5,pinnacle,2.3,1.61,0.40423,0.38148,0.0,39.7,0,without_xg,
+2026-12-03 04:00,ligue_1,2026-12-04,2026-12-04 19:45,Toulouse,PSG,cards,4.0,pinnacle,3.15,1.34,0.27835,0.20676,0.17472,39.7,0,without_xg,
+2026-12-03 04:00,ligue_1,2026-12-04,2026-12-04 19:45,Toulouse,PSG,corners,8.0,pinnacle,1.44,2.64,0.66393,0.55605,0.12343,39.7,0,without_xg,
+2026-12-03 04:00,ligue_1,2026-12-04,2026-12-04 19:45,Toulouse,PSG,corners,8.5,pinnacle,1.63,2.23,0.58512,0.55605,0.0,39.7,0,without_xg,
+2026-12-03 04:00,ligue_1,2026-12-04,2026-12-04 19:45,Toulouse,PSG,corners,9.0,pinnacle,1.81,2.01,0.52816,0.43228,0.12377,39.7,0,without_xg,
+2026-12-03 04:00,ligue_1,2026-12-04,2026-12-04 19:45,Toulouse,PSG,corners,9.5,pinnacle,2.02,1.78,0.46568,0.43228,0.0,39.7,0,without_xg,
+2026-12-03 04:00,ligue_1,2026-12-04,2026-12-04 19:45,Toulouse,PSG,corners,10.0,pinnacle,2.29,1.58,0.39837,0.31913,0.11315,39.7,0,without_xg,
