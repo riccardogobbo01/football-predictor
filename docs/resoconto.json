@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05 09:19 UTC",
+ "generated_at": "2026-12-05 13:31 UTC",
  "today": "2026-12-05",
  "last_week": {
   "start": "2026-11-23",
@@ -2558,7 +2558,7 @@
  },
  "secondary": {
   "status": {
-   "at": "2026-12-05 09:19 UTC",
+   "at": "2026-12-05 13:31 UTC",
    "enabled": true,
    "reason": null,
    "used": null,
