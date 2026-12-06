@@ -1,18 +1,18 @@
 {
- "at": "2026-12-06 04:19 UTC",
+ "at": "2026-12-06 09:19 UTC",
  "enabled": true,
  "reason": null,
- "used": 120,
- "remaining": 380,
- "calls": 5,
- "credits_spent": 5,
- "due": 3,
- "recorded": 3,
+ "used": null,
+ "remaining": null,
+ "calls": 0,
+ "credits_spent": 0,
+ "due": 0,
+ "recorded": 0,
  "no_data": 0,
  "unmatched": [],
  "waiting_referee": 0,
  "budget_stop": false,
  "rows": 1413,
  "matches": 156,
- "results_filled": 130
+ "results_filled": 0
 }
