@@ -1261,26 +1261,26 @@ snapshot_utc,league,match_date,kickoff_utc,home,away,market,line,bookmaker,odds_
 2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 14:00,Lazio,Atalanta,corners,9.5,pinnacle,1.89,1.94,0.50697,0.46923,0.0,33.7,1,without_xg,11.0
 2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 14:00,Lazio,Atalanta,corners,10.0,pinnacle,2.13,1.71,0.44079,0.35383,0.1154,33.7,1,without_xg,11.0
 2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 14:00,Lazio,Atalanta,corners,10.5,pinnacle,2.37,1.56,0.38695,0.35383,0.0,33.7,1,without_xg,11.0
-2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 17:00,Juventus,Udinese,cards,2.0,pinnacle,1.27,3.54,0.76219,0.5783,0.22352,36.7,1,without_xg,
-2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 17:00,Juventus,Udinese,cards,2.5,pinnacle,1.66,2.19,0.57505,0.5783,0.0,36.7,1,without_xg,
-2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 17:00,Juventus,Udinese,cards,3.0,pinnacle,2.04,1.78,0.46328,0.35429,0.22401,36.7,1,without_xg,
-2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 17:00,Juventus,Udinese,cards,3.5,pinnacle,2.49,1.52,0.36798,0.35429,0.0,36.7,1,without_xg,
-2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 17:00,Juventus,Udinese,cards,4.0,pinnacle,3.47,1.28,0.24408,0.18591,0.16839,36.7,1,without_xg,
-2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 17:00,Juventus,Udinese,corners,9.0,pinnacle,1.49,2.54,0.64335,0.58061,0.11353,36.7,1,without_xg,
-2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 17:00,Juventus,Udinese,corners,9.5,pinnacle,1.7,2.13,0.56109,0.58061,0.0,36.7,1,without_xg,
-2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 17:00,Juventus,Udinese,corners,10.0,pinnacle,1.91,1.93,0.50277,0.46451,0.1161,36.7,1,without_xg,
-2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 17:00,Juventus,Udinese,corners,10.5,pinnacle,2.12,1.71,0.44186,0.46451,0.0,36.7,1,without_xg,
-2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 17:00,Juventus,Udinese,corners,11.0,pinnacle,2.45,1.53,0.37342,0.3552,0.10931,36.7,1,without_xg,
-2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 19:45,Milan,Parma,cards,1.5,pinnacle,1.2,4.22,0.81023,0.69068,0.0,39.4,1,without_xg,
-2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 19:45,Milan,Parma,cards,2.0,pinnacle,1.31,3.33,0.73943,0.42927,0.26141,39.4,1,without_xg,
-2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 19:45,Milan,Parma,cards,2.5,pinnacle,1.75,2.09,0.54762,0.42927,0.0,39.4,1,without_xg,
-2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 19:45,Milan,Parma,cards,3.0,pinnacle,2.18,1.66,0.42594,0.22049,0.20878,39.4,1,without_xg,
-2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 19:45,Milan,Parma,cards,3.5,pinnacle,2.66,1.44,0.33487,0.22049,0.0,39.4,1,without_xg,
-2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 19:45,Milan,Parma,corners,8.5,pinnacle,1.59,2.31,0.60109,0.61202,0.0,39.4,1,without_xg,
-2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 19:45,Milan,Parma,corners,9.0,pinnacle,1.78,2.04,0.53672,0.49041,0.12161,39.4,1,without_xg,
-2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 19:45,Milan,Parma,corners,9.5,pinnacle,2.04,1.79,0.46495,0.49041,0.0,39.4,1,without_xg,
-2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 19:45,Milan,Parma,corners,10.0,pinnacle,2.32,1.6,0.4003,0.37417,0.11624,39.4,1,without_xg,
-2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 19:45,Milan,Parma,corners,10.5,pinnacle,2.56,1.48,0.35259,0.37417,0.0,39.4,1,without_xg,
+2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 17:00,Juventus,Udinese,cards,2.0,pinnacle,1.27,3.54,0.76219,0.5783,0.22352,36.7,1,without_xg,2.0
+2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 17:00,Juventus,Udinese,cards,2.5,pinnacle,1.66,2.19,0.57505,0.5783,0.0,36.7,1,without_xg,2.0
+2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 17:00,Juventus,Udinese,cards,3.0,pinnacle,2.04,1.78,0.46328,0.35429,0.22401,36.7,1,without_xg,2.0
+2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 17:00,Juventus,Udinese,cards,3.5,pinnacle,2.49,1.52,0.36798,0.35429,0.0,36.7,1,without_xg,2.0
+2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 17:00,Juventus,Udinese,cards,4.0,pinnacle,3.47,1.28,0.24408,0.18591,0.16839,36.7,1,without_xg,2.0
+2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 17:00,Juventus,Udinese,corners,9.0,pinnacle,1.49,2.54,0.64335,0.58061,0.11353,36.7,1,without_xg,10.0
+2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 17:00,Juventus,Udinese,corners,9.5,pinnacle,1.7,2.13,0.56109,0.58061,0.0,36.7,1,without_xg,10.0
+2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 17:00,Juventus,Udinese,corners,10.0,pinnacle,1.91,1.93,0.50277,0.46451,0.1161,36.7,1,without_xg,10.0
+2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 17:00,Juventus,Udinese,corners,10.5,pinnacle,2.12,1.71,0.44186,0.46451,0.0,36.7,1,without_xg,10.0
+2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 17:00,Juventus,Udinese,corners,11.0,pinnacle,2.45,1.53,0.37342,0.3552,0.10931,36.7,1,without_xg,10.0
+2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 19:45,Milan,Parma,cards,1.5,pinnacle,1.2,4.22,0.81023,0.69068,0.0,39.4,1,without_xg,1.0
+2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 19:45,Milan,Parma,cards,2.0,pinnacle,1.31,3.33,0.73943,0.42927,0.26141,39.4,1,without_xg,1.0
+2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 19:45,Milan,Parma,cards,2.5,pinnacle,1.75,2.09,0.54762,0.42927,0.0,39.4,1,without_xg,1.0
+2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 19:45,Milan,Parma,cards,3.0,pinnacle,2.18,1.66,0.42594,0.22049,0.20878,39.4,1,without_xg,1.0
+2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 19:45,Milan,Parma,cards,3.5,pinnacle,2.66,1.44,0.33487,0.22049,0.0,39.4,1,without_xg,1.0
+2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 19:45,Milan,Parma,corners,8.5,pinnacle,1.59,2.31,0.60109,0.61202,0.0,39.4,1,without_xg,11.0
+2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 19:45,Milan,Parma,corners,9.0,pinnacle,1.78,2.04,0.53672,0.49041,0.12161,39.4,1,without_xg,11.0
+2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 19:45,Milan,Parma,corners,9.5,pinnacle,2.04,1.79,0.46495,0.49041,0.0,39.4,1,without_xg,11.0
+2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 19:45,Milan,Parma,corners,10.0,pinnacle,2.32,1.6,0.4003,0.37417,0.11624,39.4,1,without_xg,11.0
+2026-12-05 04:19,serie_a,2026-12-06,2026-12-06 19:45,Milan,Parma,corners,10.5,pinnacle,2.56,1.48,0.35259,0.37417,0.0,39.4,1,without_xg,11.0
 2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 14:00,Newcastle,Sunderland,cards,4.5,pinnacle,1.47,2.56,0.65019,0.44184,0.0,33.7,0,without_xg,4.0
 2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 14:00,Newcastle,Sunderland,cards,5.0,pinnacle,1.65,2.2,0.57807,0.27401,0.16783,33.7,0,without_xg,4.0
 2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 14:00,Newcastle,Sunderland,cards,5.5,pinnacle,1.96,1.85,0.48445,0.27401,0.0,33.7,0,without_xg,4.0
@@ -1305,16 +1305,16 @@ snapshot_utc,league,match_date,kickoff_utc,home,away,market,line,bookmaker,odds_
 2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 14:00,Everton,Fulham,corners,10.5,pinnacle,2.29,1.6,0.4029,0.40304,0.0,33.7,0,without_xg,16.0
 2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 14:00,Everton,Fulham,cards,3.5,mybookieag,1.78,1.94,0.52409,0.56598,0.0,33.7,0,without_xg,3.0
 2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 14:00,Everton,Fulham,corners,9.5,mybookieag,1.79,1.92,0.51969,0.5199,0.0,33.7,0,without_xg,16.0
-2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 16:30,Tottenham,Arsenal,cards,4.0,pinnacle,1.41,2.78,0.6811,0.40228,0.19472,36.2,0,without_xg,
-2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 16:30,Tottenham,Arsenal,cards,4.5,pinnacle,1.67,2.17,0.57105,0.40228,0.0,36.2,0,without_xg,
-2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 16:30,Tottenham,Arsenal,cards,5.0,pinnacle,2.02,1.79,0.46735,0.24029,0.16199,36.2,0,without_xg,
-2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 16:30,Tottenham,Arsenal,cards,5.5,pinnacle,2.43,1.54,0.37741,0.24029,0.0,36.2,0,without_xg,
-2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 16:30,Tottenham,Arsenal,cards,6.0,pinnacle,3.34,1.3,0.25633,0.12799,0.11231,36.2,0,without_xg,
-2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 16:30,Tottenham,Arsenal,corners,9.0,pinnacle,1.55,2.39,0.61705,0.50144,0.12092,36.2,0,without_xg,
-2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 16:30,Tottenham,Arsenal,corners,9.5,pinnacle,1.75,2.06,0.54421,0.50144,0.0,36.2,0,without_xg,
-2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 16:30,Tottenham,Arsenal,corners,10.0,pinnacle,1.97,1.85,0.48315,0.38489,0.11655,36.2,0,without_xg,
-2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 16:30,Tottenham,Arsenal,corners,10.5,pinnacle,2.18,1.67,0.42794,0.38489,0.0,36.2,0,without_xg,
-2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 16:30,Tottenham,Arsenal,corners,11.0,pinnacle,2.53,1.5,0.36,0.28147,0.10342,36.2,0,without_xg,
+2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 16:30,Tottenham,Arsenal,cards,4.0,pinnacle,1.41,2.78,0.6811,0.40228,0.19472,36.2,0,without_xg,3.0
+2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 16:30,Tottenham,Arsenal,cards,4.5,pinnacle,1.67,2.17,0.57105,0.40228,0.0,36.2,0,without_xg,3.0
+2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 16:30,Tottenham,Arsenal,cards,5.0,pinnacle,2.02,1.79,0.46735,0.24029,0.16199,36.2,0,without_xg,3.0
+2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 16:30,Tottenham,Arsenal,cards,5.5,pinnacle,2.43,1.54,0.37741,0.24029,0.0,36.2,0,without_xg,3.0
+2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 16:30,Tottenham,Arsenal,cards,6.0,pinnacle,3.34,1.3,0.25633,0.12799,0.11231,36.2,0,without_xg,3.0
+2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 16:30,Tottenham,Arsenal,corners,9.0,pinnacle,1.55,2.39,0.61705,0.50144,0.12092,36.2,0,without_xg,6.0
+2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 16:30,Tottenham,Arsenal,corners,9.5,pinnacle,1.75,2.06,0.54421,0.50144,0.0,36.2,0,without_xg,6.0
+2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 16:30,Tottenham,Arsenal,corners,10.0,pinnacle,1.97,1.85,0.48315,0.38489,0.11655,36.2,0,without_xg,6.0
+2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 16:30,Tottenham,Arsenal,corners,10.5,pinnacle,2.18,1.67,0.42794,0.38489,0.0,36.2,0,without_xg,6.0
+2026-12-05 04:19,premier_league,2026-12-06,2026-12-06 16:30,Tottenham,Arsenal,corners,11.0,pinnacle,2.53,1.5,0.36,0.28147,0.10342,36.2,0,without_xg,6.0
 2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 14:30,Schalke,Dortmund,cards,3.5,pinnacle,1.38,2.88,0.69594,0.36809,0.0,34.2,0,without_xg,4.0
 2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 14:30,Schalke,Dortmund,cards,4.0,pinnacle,1.58,2.34,0.60591,0.19638,0.1717,34.2,0,without_xg,4.0
 2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 14:30,Schalke,Dortmund,cards,4.5,pinnacle,2.0,1.81,0.47308,0.19638,0.0,34.2,0,without_xg,4.0
@@ -1325,31 +1325,31 @@ snapshot_utc,league,match_date,kickoff_utc,home,away,market,line,bookmaker,odds_
 2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 14:30,Schalke,Dortmund,corners,9.5,pinnacle,1.99,1.82,0.47593,0.48893,0.0,34.2,0,without_xg,6.0
 2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 14:30,Schalke,Dortmund,corners,10.0,pinnacle,2.27,1.61,0.40689,0.37274,0.11619,34.2,0,without_xg,6.0
 2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 14:30,Schalke,Dortmund,corners,10.5,pinnacle,2.52,1.49,0.35801,0.37274,0.0,34.2,0,without_xg,6.0
-2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 16:30,Elversberg,Stuttgart,cards,3.0,pinnacle,1.34,3.07,0.71843,0.50645,0.20857,36.2,0,without_xg,
-2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 16:30,Elversberg,Stuttgart,cards,3.5,pinnacle,1.63,2.23,0.58512,0.50645,0.0,36.2,0,without_xg,
-2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 16:30,Elversberg,Stuttgart,cards,4.0,pinnacle,1.98,1.83,0.47878,0.31338,0.19308,36.2,0,without_xg,
-2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 16:30,Elversberg,Stuttgart,cards,4.5,pinnacle,2.4,1.55,0.38216,0.31338,0.0,36.2,0,without_xg,
-2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 16:30,Elversberg,Stuttgart,cards,5.0,pinnacle,3.17,1.32,0.27016,0.17038,0.143,36.2,0,without_xg,
-2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 16:30,Elversberg,Stuttgart,corners,9.5,pinnacle,1.53,2.41,0.62355,0.63192,0.0,36.2,0,without_xg,
-2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 16:30,Elversberg,Stuttgart,corners,10.0,pinnacle,1.68,2.16,0.56806,0.51868,0.11323,36.2,0,without_xg,
-2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 16:30,Elversberg,Stuttgart,corners,10.5,pinnacle,1.91,1.91,0.5,0.51868,0.0,36.2,0,without_xg,
-2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 16:30,Elversberg,Stuttgart,corners,11.0,pinnacle,2.11,1.7,0.44106,0.40787,0.11082,36.2,0,without_xg,
-2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 16:30,Elversberg,Stuttgart,corners,11.5,pinnacle,2.32,1.57,0.39345,0.40787,0.0,36.2,0,without_xg,
+2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 16:30,Elversberg,Stuttgart,cards,3.0,pinnacle,1.34,3.07,0.71843,0.50645,0.20857,36.2,0,without_xg,5.0
+2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 16:30,Elversberg,Stuttgart,cards,3.5,pinnacle,1.63,2.23,0.58512,0.50645,0.0,36.2,0,without_xg,5.0
+2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 16:30,Elversberg,Stuttgart,cards,4.0,pinnacle,1.98,1.83,0.47878,0.31338,0.19308,36.2,0,without_xg,5.0
+2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 16:30,Elversberg,Stuttgart,cards,4.5,pinnacle,2.4,1.55,0.38216,0.31338,0.0,36.2,0,without_xg,5.0
+2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 16:30,Elversberg,Stuttgart,cards,5.0,pinnacle,3.17,1.32,0.27016,0.17038,0.143,36.2,0,without_xg,5.0
+2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 16:30,Elversberg,Stuttgart,corners,9.5,pinnacle,1.53,2.41,0.62355,0.63192,0.0,36.2,0,without_xg,13.0
+2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 16:30,Elversberg,Stuttgart,corners,10.0,pinnacle,1.68,2.16,0.56806,0.51868,0.11323,36.2,0,without_xg,13.0
+2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 16:30,Elversberg,Stuttgart,corners,10.5,pinnacle,1.91,1.91,0.5,0.51868,0.0,36.2,0,without_xg,13.0
+2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 16:30,Elversberg,Stuttgart,corners,11.0,pinnacle,2.11,1.7,0.44106,0.40787,0.11082,36.2,0,without_xg,13.0
+2026-12-05 04:19,bundesliga,2026-12-06,2026-12-06 16:30,Elversberg,Stuttgart,corners,11.5,pinnacle,2.32,1.57,0.39345,0.40787,0.0,36.2,0,without_xg,13.0
 2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 13:00,Osasuna,Elche,corners,8.0,pinnacle,1.51,2.5,0.6353,0.53911,0.12526,32.7,0,without_xg,12.0
 2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 13:00,Osasuna,Elche,corners,8.5,pinnacle,1.72,2.1,0.55411,0.53911,0.0,32.7,0,without_xg,12.0
 2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 13:00,Osasuna,Elche,corners,9.0,pinnacle,1.96,1.87,0.48745,0.41519,0.12393,32.7,0,without_xg,12.0
 2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 13:00,Osasuna,Elche,corners,9.5,pinnacle,2.19,1.67,0.42695,0.41519,0.0,32.7,0,without_xg,12.0
 2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 13:00,Osasuna,Elche,corners,10.0,pinnacle,2.54,1.49,0.35665,0.30341,0.11178,32.7,0,without_xg,12.0
-2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 17:30,Getafe,Valencia,corners,8.0,pinnacle,1.45,2.68,0.66339,0.5452,0.12463,37.2,0,without_xg,
-2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 17:30,Getafe,Valencia,corners,8.5,pinnacle,1.65,2.23,0.58095,0.5452,0.0,37.2,0,without_xg,
-2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 17:30,Getafe,Valencia,corners,9.0,pinnacle,1.83,2.0,0.52375,0.4213,0.1239,37.2,0,without_xg,
-2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 17:30,Getafe,Valencia,corners,9.5,pinnacle,2.05,1.76,0.45869,0.4213,0.0,37.2,0,without_xg,
-2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 17:30,Getafe,Valencia,corners,10.0,pinnacle,2.36,1.56,0.38776,0.30901,0.11229,37.2,0,without_xg,
-2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 20:00,Atleti,Real Betis,corners,9.0,pinnacle,1.51,2.48,0.63387,0.56505,0.11532,39.7,0,without_xg,
-2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 20:00,Atleti,Real Betis,corners,9.5,pinnacle,1.72,2.11,0.55521,0.56505,0.0,39.7,0,without_xg,
-2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 20:00,Atleti,Real Betis,corners,10.0,pinnacle,1.93,1.9,0.49582,0.44849,0.11656,39.7,0,without_xg,
-2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 20:00,Atleti,Real Betis,corners,10.5,pinnacle,2.15,1.69,0.43491,0.44849,0.0,39.7,0,without_xg,
-2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 20:00,Atleti,Real Betis,corners,11.0,pinnacle,2.49,1.51,0.36541,0.34001,0.10848,39.7,0,without_xg,
+2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 17:30,Getafe,Valencia,corners,8.0,pinnacle,1.45,2.68,0.66339,0.5452,0.12463,37.2,0,without_xg,7.0
+2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 17:30,Getafe,Valencia,corners,8.5,pinnacle,1.65,2.23,0.58095,0.5452,0.0,37.2,0,without_xg,7.0
+2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 17:30,Getafe,Valencia,corners,9.0,pinnacle,1.83,2.0,0.52375,0.4213,0.1239,37.2,0,without_xg,7.0
+2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 17:30,Getafe,Valencia,corners,9.5,pinnacle,2.05,1.76,0.45869,0.4213,0.0,37.2,0,without_xg,7.0
+2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 17:30,Getafe,Valencia,corners,10.0,pinnacle,2.36,1.56,0.38776,0.30901,0.11229,37.2,0,without_xg,7.0
+2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 20:00,Atleti,Real Betis,corners,9.0,pinnacle,1.51,2.48,0.63387,0.56505,0.11532,39.7,0,without_xg,11.0
+2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 20:00,Atleti,Real Betis,corners,9.5,pinnacle,1.72,2.11,0.55521,0.56505,0.0,39.7,0,without_xg,11.0
+2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 20:00,Atleti,Real Betis,corners,10.0,pinnacle,1.93,1.9,0.49582,0.44849,0.11656,39.7,0,without_xg,11.0
+2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 20:00,Atleti,Real Betis,corners,10.5,pinnacle,2.15,1.69,0.43491,0.44849,0.0,39.7,0,without_xg,11.0
+2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 20:00,Atleti,Real Betis,corners,11.0,pinnacle,2.49,1.51,0.36541,0.34001,0.10848,39.7,0,without_xg,11.0
 2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 15:15,Athletic,Real Madrid,corners,8.5,pinnacle,1.48,2.57,0.64807,0.63306,0.0,34.9,0,without_xg,12.0
 2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 15:15,Athletic,Real Madrid,corners,9.0,pinnacle,1.62,2.28,0.59184,0.51294,0.12012,34.9,0,without_xg,12.0
 2026-12-05 04:19,la_liga,2026-12-06,2026-12-06 15:15,Athletic,Real Madrid,corners,9.5,pinnacle,1.85,1.97,0.51685,0.51294,0.0,34.9,0,without_xg,12.0
@@ -1365,26 +1365,26 @@ snapshot_utc,league,match_date,kickoff_utc,home,away,market,line,bookmaker,odds_
 2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 14:00,Troyes,Olympique Lyon,corners,9.5,pinnacle,2.02,1.79,0.46735,0.47779,0.0,33.7,0,without_xg,8.0
 2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 14:00,Troyes,Olympique Lyon,corners,10.0,pinnacle,2.3,1.6,0.40202,0.36202,0.11578,33.7,0,without_xg,8.0
 2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 14:00,Troyes,Olympique Lyon,corners,10.5,pinnacle,2.54,1.48,0.35392,0.36202,0.0,33.7,0,without_xg,8.0
-2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 16:15,Stade Rennais,Brest,cards,3.0,pinnacle,1.29,3.37,0.74867,0.55804,0.19743,35.9,0,without_xg,
-2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 16:15,Stade Rennais,Brest,cards,3.5,pinnacle,1.54,2.43,0.62259,0.55804,0.0,35.9,0,without_xg,
-2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 16:15,Stade Rennais,Brest,cards,4.0,pinnacle,1.81,2.0,0.52692,0.36275,0.19528,35.9,0,without_xg,
-2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 16:15,Stade Rennais,Brest,cards,4.5,pinnacle,2.2,1.65,0.42193,0.36275,0.0,35.9,0,without_xg,
-2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 16:15,Stade Rennais,Brest,cards,5.0,pinnacle,2.9,1.38,0.3031,0.20821,0.15454,35.9,0,without_xg,
-2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 16:15,Stade Rennais,Brest,corners,8.5,pinnacle,1.49,2.5,0.6406,0.65519,0.0,35.9,0,without_xg,
-2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 16:15,Stade Rennais,Brest,corners,9.0,pinnacle,1.64,2.22,0.58207,0.53707,0.11812,35.9,0,without_xg,
-2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 16:15,Stade Rennais,Brest,corners,9.5,pinnacle,1.88,1.93,0.50706,0.53707,0.0,35.9,0,without_xg,
-2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 16:15,Stade Rennais,Brest,corners,10.0,pinnacle,2.07,1.74,0.45287,0.42014,0.11693,35.9,0,without_xg,
-2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 16:15,Stade Rennais,Brest,corners,10.5,pinnacle,2.27,1.6,0.40468,0.42014,0.0,35.9,0,without_xg,
-2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 19:45,Marseille,Nice,cards,2.5,pinnacle,1.29,3.36,0.74835,0.70819,0.0,39.4,0,without_xg,
-2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 19:45,Marseille,Nice,cards,3.0,pinnacle,1.42,2.81,0.67958,0.49806,0.21013,39.4,0,without_xg,
-2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 19:45,Marseille,Nice,cards,3.5,pinnacle,1.75,2.08,0.5465,0.49806,0.0,39.4,0,without_xg,
-2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 19:45,Marseille,Nice,cards,4.0,pinnacle,2.15,1.68,0.43297,0.30565,0.19241,39.4,0,without_xg,
-2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 19:45,Marseille,Nice,cards,4.5,pinnacle,2.6,1.46,0.34439,0.30565,0.0,39.4,0,without_xg,
-2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 19:45,Marseille,Nice,corners,8.5,pinnacle,1.54,2.38,0.61871,0.6205,0.0,39.4,0,without_xg,
-2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 19:45,Marseille,Nice,corners,9.0,pinnacle,1.7,2.12,0.56002,0.49945,0.12105,39.4,0,without_xg,
-2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 19:45,Marseille,Nice,corners,9.5,pinnacle,1.94,1.87,0.49011,0.49945,0.0,39.4,0,without_xg,
-2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 19:45,Marseille,Nice,corners,10.0,pinnacle,2.2,1.65,0.42193,0.38295,0.1165,39.4,0,without_xg,
-2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 19:45,Marseille,Nice,corners,10.5,pinnacle,2.44,1.52,0.37164,0.38295,0.0,39.4,0,without_xg,
+2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 16:15,Stade Rennais,Brest,cards,3.0,pinnacle,1.29,3.37,0.74867,0.55804,0.19743,35.9,0,without_xg,3.0
+2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 16:15,Stade Rennais,Brest,cards,3.5,pinnacle,1.54,2.43,0.62259,0.55804,0.0,35.9,0,without_xg,3.0
+2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 16:15,Stade Rennais,Brest,cards,4.0,pinnacle,1.81,2.0,0.52692,0.36275,0.19528,35.9,0,without_xg,3.0
+2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 16:15,Stade Rennais,Brest,cards,4.5,pinnacle,2.2,1.65,0.42193,0.36275,0.0,35.9,0,without_xg,3.0
+2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 16:15,Stade Rennais,Brest,cards,5.0,pinnacle,2.9,1.38,0.3031,0.20821,0.15454,35.9,0,without_xg,3.0
+2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 16:15,Stade Rennais,Brest,corners,8.5,pinnacle,1.49,2.5,0.6406,0.65519,0.0,35.9,0,without_xg,7.0
+2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 16:15,Stade Rennais,Brest,corners,9.0,pinnacle,1.64,2.22,0.58207,0.53707,0.11812,35.9,0,without_xg,7.0
+2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 16:15,Stade Rennais,Brest,corners,9.5,pinnacle,1.88,1.93,0.50706,0.53707,0.0,35.9,0,without_xg,7.0
+2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 16:15,Stade Rennais,Brest,corners,10.0,pinnacle,2.07,1.74,0.45287,0.42014,0.11693,35.9,0,without_xg,7.0
+2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 16:15,Stade Rennais,Brest,corners,10.5,pinnacle,2.27,1.6,0.40468,0.42014,0.0,35.9,0,without_xg,7.0
+2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 19:45,Marseille,Nice,cards,2.5,pinnacle,1.29,3.36,0.74835,0.70819,0.0,39.4,0,without_xg,5.0
+2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 19:45,Marseille,Nice,cards,3.0,pinnacle,1.42,2.81,0.67958,0.49806,0.21013,39.4,0,without_xg,5.0
+2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 19:45,Marseille,Nice,cards,3.5,pinnacle,1.75,2.08,0.5465,0.49806,0.0,39.4,0,without_xg,5.0
+2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 19:45,Marseille,Nice,cards,4.0,pinnacle,2.15,1.68,0.43297,0.30565,0.19241,39.4,0,without_xg,5.0
+2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 19:45,Marseille,Nice,cards,4.5,pinnacle,2.6,1.46,0.34439,0.30565,0.0,39.4,0,without_xg,5.0
+2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 19:45,Marseille,Nice,corners,8.5,pinnacle,1.54,2.38,0.61871,0.6205,0.0,39.4,0,without_xg,11.0
+2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 19:45,Marseille,Nice,corners,9.0,pinnacle,1.7,2.12,0.56002,0.49945,0.12105,39.4,0,without_xg,11.0
+2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 19:45,Marseille,Nice,corners,9.5,pinnacle,1.94,1.87,0.49011,0.49945,0.0,39.4,0,without_xg,11.0
+2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 19:45,Marseille,Nice,corners,10.0,pinnacle,2.2,1.65,0.42193,0.38295,0.1165,39.4,0,without_xg,11.0
+2026-12-05 04:19,ligue_1,2026-12-06,2026-12-06 19:45,Marseille,Nice,corners,10.5,pinnacle,2.44,1.52,0.37164,0.38295,0.0,39.4,0,without_xg,11.0
 2026-12-06 04:19,serie_a,2026-12-07,2026-12-07 17:30,Venezia FC,Sassuolo,cards,2.0,pinnacle,1.2,4.22,0.81023,0.56518,0.22783,37.2,1,without_xg,
 2026-12-06 04:19,serie_a,2026-12-07,2026-12-07 17:30,Venezia FC,Sassuolo,cards,2.5,pinnacle,1.53,2.47,0.62805,0.56518,0.0,37.2,1,without_xg,
 2026-12-06 04:19,serie_a,2026-12-07,2026-12-07 17:30,Venezia FC,Sassuolo,cards,3.0,pinnacle,1.81,2.01,0.52816,0.34127,0.22391,37.2,1,without_xg,
