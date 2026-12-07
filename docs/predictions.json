@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07 09:17 UTC",
+  "generated_at": "2026-12-07 15:41 UTC",
   "model": {
     "name": "Poisson-stack (with_xg, ripiego without_xg)",
     "trained_at": "2026-11-30 16:29 UTC",
@@ -22,11 +22,11 @@
   "stats_version": "s7-parate-rossi",
   "referee_status": {
     "n": 91,
-    "with_referee": 1,
+    "with_referee": 2,
     "by_league": {
       "Serie A": [
         22,
-        0
+        1
       ],
       "Premier League": [
         20,
@@ -46,12 +46,12 @@
       ]
     },
     "by_source": {
-      "football-data.org": 1
+      "football-data.org": 2
     },
     "by_days_ahead": {
       "0": [
         3,
-        0
+        1
       ],
       "2": [
         1,
@@ -102,7 +102,7 @@
     "skipped": [],
     "cross_check": null,
     "fetched_on": "2026-12-07",
-    "clubs": 741
+    "clubs": 744
   },
   "monitor": {
     "version": "v6-eloodds",
@@ -185,7 +185,8 @@
           "home_full": "Venezia FC",
           "away_full": "US Sassuolo Calcio",
           "matchday": 14,
-          "referee": null,
+          "referee": "Daniele Doveri",
+          "referee_source": "football-data.org",
           "home_dc": "Venezia",
           "away_dc": "Sassuolo",
           "new_team": false,
@@ -404,43 +405,43 @@
               }
             },
             "yellows": {
-              "home": 1.9,
-              "away": 1.7,
-              "total": 3.5,
+              "home": 1.5,
+              "away": 1.4,
+              "total": 2.9,
               "int_home": [
-                1,
-                3,
-                0.7258
+                0,
+                2,
+                0.7977
               ],
               "int_away": [
                 0,
                 2,
-                0.7694
+                0.8323
               ],
               "int_total": [
                 1,
-                5,
-                0.827
+                4,
+                0.7714
               ],
               "over": {
-                "2.5": 0.6798,
-                "3.5": 0.4642,
-                "4.5": 0.2753,
-                "5.5": 0.1429
+                "2.5": 0.5652,
+                "3.5": 0.3413,
+                "4.5": 0.1762,
+                "5.5": 0.0789
               },
               "sim": [
-                1.85005,
-                1.65374,
+                1.54391,
+                1.40472,
                 0.0001,
                 0.0001
               ],
               "nb": [
-                3.50379,
+                2.94863,
                 0.0001
               ],
               "base": [
-                2.062,
-                2.0362
+                1.7208,
+                1.7296
               ],
               "level": {
                 "home": 0.8972,
@@ -448,47 +449,47 @@
                 "pct": -14.5
               },
               "referee": {
-                "name": null,
-                "delta": null
+                "name": "Daniele Doveri",
+                "delta": -0.56
               }
             },
             "fouls": {
               "home": 11.1,
-              "away": 10.3,
-              "total": 21.4,
+              "away": 10.4,
+              "total": 21.5,
               "int_home": [
                 7,
                 15,
-                0.8159
+                0.815
               ],
               "int_away": [
                 7,
                 14,
-                0.7758
+                0.7755
               ],
               "int_total": [
                 15,
                 27,
-                0.8168
+                0.815
               ],
               "over": {
-                "22.5": 0.3969,
-                "24.5": 0.2566,
-                "26.5": 0.1504
+                "22.5": 0.4058,
+                "24.5": 0.2642,
+                "26.5": 0.156
               },
               "sim": [
-                11.08854,
-                10.32579,
+                11.14641,
+                10.38019,
                 0.005117,
                 0.005117
               ],
               "nb": [
-                21.41433,
+                21.5266,
                 0.005979
               ],
               "base": [
-                12.1197,
-                11.4204
+                12.183,
+                11.4805
               ],
               "level": {
                 "home": 0.9149,
@@ -496,8 +497,8 @@
                 "pct": -9.0
               },
               "referee": {
-                "name": null,
-                "delta": null
+                "name": "Daniele Doveri",
+                "delta": 0.11
               }
             },
             "who_more": {
@@ -518,9 +519,9 @@
                 "away_p15": 0.6373
               },
               "yellows": [
-                0.417,
-                0.2455,
-                0.3375
+                0.3937,
+                0.2719,
+                0.3345
               ]
             }
           },
@@ -590,14 +591,14 @@
           },
           "rare": {
             "red": {
-              "p": 0.12249,
+              "p": 0.09985,
               "lam": [
-                0.06275,
-                0.06791
+                0.05052,
+                0.05467
               ],
-              "g": 0.7674,
-              "p_home": 0.06082,
-              "p_away": 0.06566
+              "g": 0.6178,
+              "p_home": 0.04926,
+              "p_away": 0.0532
             }
           },
           "mycombo": {
@@ -626,33 +627,6 @@
               {
                 "specs": [
                   [
-                    "gtot",
-                    "over",
-                    1.5
-                  ],
-                  [
-                    "team",
-                    "tiri",
-                    "o",
-                    "over",
-                    12.5
-                  ],
-                  [
-                    "team",
-                    "sot",
-                    "o",
-                    "over",
-                    3.5
-                  ]
-                ],
-                "p": 0.3518,
-                "fair": 2.843,
-                "p_indep": 0.25912,
-                "k": 3
-              },
-              {
-                "specs": [
-                  [
                     "htou",
                     0.5
                   ],
@@ -675,13 +649,43 @@
                 "fair": 2.979,
                 "p_indep": 0.24914,
                 "k": 3
+              },
+              {
+                "specs": [
+                  [
+                    "gtot",
+                    "over",
+                    1.5
+                  ],
+                  [
+                    "htou",
+                    0.5
+                  ],
+                  [
+                    "team",
+                    "sot",
+                    "o",
+                    "over",
+                    3.5
+                  ],
+                  [
+                    "tot",
+                    "gialli",
+                    "over",
+                    1.5
+                  ]
+                ],
+                "p": 0.3631,
+                "fair": 2.754,
+                "p_indep": 0.285,
+                "k": 4
               }
             ],
             "file": "mycombo/serie_a_2026-12-07_venezia-fc_sassuolo.bin",
             "n": 20000,
             "n_web": 4000,
             "web_days": 4,
-            "referee": null,
+            "referee": "Daniele Doveri",
             "version": "mc2-t2-rossi",
             "saves": {
               "c": {
@@ -705,8 +709,8 @@
             },
             "rare": {
               "red": {
-                "p": 0.12249,
-                "sim": 0.1202
+                "p": 0.09985,
+                "sim": 0.0988
               }
             }
           }
