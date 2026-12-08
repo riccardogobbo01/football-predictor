@@ -1,18 +1,20 @@
 {
- "at": "2026-12-07 22:51 UTC",
+ "at": "2026-12-08 04:19 UTC",
  "enabled": true,
  "reason": null,
- "used": null,
- "remaining": null,
- "calls": 0,
+ "used": 120,
+ "remaining": 380,
+ "calls": 1,
  "credits_spent": 0,
- "due": 0,
+ "due": 1,
  "recorded": 0,
  "no_data": 0,
- "unmatched": [],
+ "unmatched": [
+  "la_liga: Rayo Vallecano - Athletic"
+ ],
  "waiting_referee": 0,
  "budget_stop": false,
  "rows": 1413,
  "matches": 156,
- "results_filled": 27
+ "results_filled": 0
 }
