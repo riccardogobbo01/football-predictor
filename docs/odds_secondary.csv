@@ -1412,3 +1412,23 @@ snapshot_utc,league,match_date,kickoff_utc,home,away,market,line,bookmaker,odds_
 2026-12-06 04:19,la_liga,2026-12-07,2026-12-07 20:00,Sevilla FC,Málaga,corners,9.0,pinnacle,1.8,2.03,0.53221,0.48317,0.12202,39.7,0,without_xg,9.0
 2026-12-06 04:19,la_liga,2026-12-07,2026-12-07 20:00,Sevilla FC,Málaga,corners,9.5,pinnacle,2.04,1.78,0.46328,0.48317,0.0,39.7,0,without_xg,9.0
 2026-12-06 04:19,la_liga,2026-12-07,2026-12-07 20:00,Sevilla FC,Málaga,corners,10.0,pinnacle,2.34,1.57,0.39177,0.36718,0.11599,39.7,0,without_xg,9.0
+2026-12-10 04:19,bundesliga,2026-12-11,2026-12-11 19:30,HSV,Schalke,corners,8.5,pinnacle,1.53,2.4,0.62277,0.59067,0.0,39.2,0,without_xg,
+2026-12-10 04:19,bundesliga,2026-12-11,2026-12-11 19:30,HSV,Schalke,corners,9.0,pinnacle,1.68,2.15,0.56703,0.46793,0.12274,39.2,0,without_xg,
+2026-12-10 04:19,bundesliga,2026-12-11,2026-12-11 19:30,HSV,Schalke,corners,9.5,pinnacle,1.92,1.9,0.4972,0.46793,0.0,39.2,0,without_xg,
+2026-12-10 04:19,bundesliga,2026-12-11,2026-12-11 19:30,HSV,Schalke,corners,10.0,pinnacle,2.15,1.68,0.43297,0.35259,0.11533,39.2,0,without_xg,
+2026-12-10 04:19,bundesliga,2026-12-11,2026-12-11 19:30,HSV,Schalke,corners,10.5,pinnacle,2.39,1.54,0.3805,0.35259,0.0,39.2,0,without_xg,
+2026-12-10 04:19,la_liga,2026-12-11,2026-12-11 20:00,Elche,Sevilla FC,corners,8.0,pinnacle,1.55,2.4,0.61784,0.5254,0.12658,39.7,0,without_xg,
+2026-12-10 04:19,la_liga,2026-12-11,2026-12-11 20:00,Elche,Sevilla FC,corners,8.5,pinnacle,1.78,2.04,0.53672,0.5254,0.0,39.7,0,without_xg,
+2026-12-10 04:19,la_liga,2026-12-11,2026-12-11 20:00,Elche,Sevilla FC,corners,9.0,pinnacle,1.99,1.84,0.47906,0.40151,0.12388,39.7,0,without_xg,
+2026-12-10 04:19,la_liga,2026-12-11,2026-12-11 20:00,Elche,Sevilla FC,corners,9.5,pinnacle,2.2,1.66,0.42396,0.40151,0.0,39.7,0,without_xg,
+2026-12-10 04:19,la_liga,2026-12-11,2026-12-11 20:00,Elche,Sevilla FC,corners,10.0,pinnacle,2.55,1.49,0.35597,0.29099,0.11053,39.7,0,without_xg,
+2026-12-10 04:19,ligue_1,2026-12-11,2026-12-11 19:45,Auxerre,Toulouse,cards,3.0,pinnacle,1.24,3.89,0.78433,0.58804,0.18974,39.4,0,without_xg,
+2026-12-10 04:19,ligue_1,2026-12-11,2026-12-11 19:45,Auxerre,Toulouse,cards,3.5,pinnacle,1.49,2.6,0.64731,0.58804,0.0,39.4,0,without_xg,
+2026-12-10 04:19,ligue_1,2026-12-11,2026-12-11 19:45,Auxerre,Toulouse,cards,4.0,pinnacle,1.75,2.1,0.54873,0.39301,0.19503,39.4,0,without_xg,
+2026-12-10 04:19,ligue_1,2026-12-11,2026-12-11 19:45,Auxerre,Toulouse,cards,4.5,pinnacle,2.17,1.68,0.43092,0.39301,0.0,39.4,0,without_xg,
+2026-12-10 04:19,ligue_1,2026-12-11,2026-12-11 19:45,Auxerre,Toulouse,cards,5.0,pinnacle,2.69,1.44,0.33309,0.23263,0.16039,39.4,0,without_xg,
+2026-12-10 04:19,ligue_1,2026-12-11,2026-12-11 19:45,Auxerre,Toulouse,corners,8.5,pinnacle,1.58,2.31,0.60337,0.58698,0.0,39.4,0,without_xg,
+2026-12-10 04:19,ligue_1,2026-12-11,2026-12-11 19:45,Auxerre,Toulouse,corners,9.0,pinnacle,1.74,2.07,0.54713,0.46408,0.1229,39.4,0,without_xg,
+2026-12-10 04:19,ligue_1,2026-12-11,2026-12-11 19:45,Auxerre,Toulouse,corners,9.5,pinnacle,1.97,1.84,0.48162,0.46408,0.0,39.4,0,without_xg,
+2026-12-10 04:19,ligue_1,2026-12-11,2026-12-11 19:45,Auxerre,Toulouse,corners,10.0,pinnacle,2.23,1.63,0.41488,0.34894,0.11514,39.4,0,without_xg,
+2026-12-10 04:19,ligue_1,2026-12-11,2026-12-11 19:45,Auxerre,Toulouse,corners,10.5,pinnacle,2.48,1.5,0.3635,0.34894,0.0,39.4,0,without_xg,
