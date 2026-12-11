@@ -1,5 +1,6 @@
 {
- "at": "2026-12-11 09:19 UTC",
+ "at": "2026-12-11 12:28 UTC",
+ "mode": "near",
  "enabled": true,
  "reason": null,
  "used": null,
@@ -12,6 +13,7 @@
  "unmatched": [],
  "waiting_referee": 0,
  "budget_stop": false,
+ "priority_skipped": [],
  "rows": 1643,
  "matches": 181,
  "results_filled": 0
