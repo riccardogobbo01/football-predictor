@@ -53,7 +53,7 @@ import pandas as pd
 import requests
 
 from backtest import data, eloodds
-from predictions import cups, espn, levels as levels_mod, monitor, mycombo, mycombo_js, referee_sources, reds as reds_mod
+from predictions import caccia, cups, espn, levels as levels_mod, monitor, mycombo, mycombo_js, referee_sources, reds as reds_mod
 from predictions import stack_predictor as sp
 from config import REC_DRAW_THRESHOLD, STATS_VERSION
 
@@ -664,6 +664,7 @@ PANEL_JS = r'''
 })();
 '''
 PANEL_CSS = PANEL_CSS + mycombo_js.CSS
+PANEL_CSS = PANEL_CSS + caccia.CSS
 MYCOMBO_JS = mycombo_js.CORE_JS + mycombo_js.UI_JS
 
 
@@ -752,7 +753,7 @@ def _skipped_html(ld: dict) -> str:
             + _html.escape("; ".join(skipped)) + '</div>')
 
 
-def generate_html(leagues_data: dict, generated_at: str, mon: dict) -> str:
+def generate_html(leagues_data: dict, generated_at: str, mon: dict, hunt_html: str = "") -> str:
     # Conta totale previsioni
     total_preds = sum(
         sum(1 for f in ld["fixtures"] if f.get("prediction"))
@@ -1259,6 +1260,7 @@ footer a {{ color: var(--accent); text-decoration: none; }}
 
 <main id="main-content">
   {monitor_html}
+  {hunt_html}
   <div id="leagues-container">
     {cards_html if cards_html else '<div class="empty-state"><div class="icon">🔍</div><h2>Nessuna partita trovata nei prossimi 14 giorni</h2><p>Le previsioni vengono aggiornate automaticamente ogni mattina.</p></div>'}
   </div>
@@ -1523,7 +1525,7 @@ def main():
     new_rows = []
 
     # MyCombo: matrice di correlazione validata (backtest/results_mycombo.md); senza il file la funzione e' spenta
-    mc_cc, mc_payloads = None, {}
+    mc_cc, mc_payloads, hunt_items = None, {}, []
     try:
         with open(os.path.join(REPO_ROOT, "models", "mycombo_corr.json"), encoding="utf-8") as fh:
             _mc = json.load(fh)
@@ -1615,11 +1617,15 @@ def main():
             for f_ in preds_list:
                 try:
                     near = (pd.Timestamp(f_["date"]) - today).days <= mycombo.WEB_DAYS
-                    r_ = mycombo.build_fixture(league_key, f_, share_, mc_cc, with_file=near)
+                    in_hunt = (pd.Timestamp(f_["date"]) - today).days <= caccia.WINDOW_DAYS
+                    r_ = mycombo.build_fixture(league_key, f_, share_, mc_cc, with_file=near, extra=caccia.candidates if in_hunt else None)
                 except Exception as e:
                     log.warning("  MyCombo %s - %s non generato (%s: %s)", f_["home"], f_["away"], type(e).__name__, str(e)[:100])
                     r_ = None
                 if r_:
+                    hc_ = r_[0].pop("hunt", None)                       # candidate «Caccia al valore»: non vanno in predictions.json
+                    if hc_ is not None:
+                        hunt_items.append((league_key, f_, hc_))
                     f_["mycombo"] = r_[0]
                     if r_[2] is not None:
                         mc_payloads[r_[1]] = r_[2]
@@ -1748,7 +1754,23 @@ def main():
                    "leagues": all_data},
                   f, ensure_ascii=False, indent=2)
 
-    html = generate_html(all_data, generated_at, mon)
+    hunt_html = ""
+    try:                                                   # «Caccia al valore»: lista corta per Sisal MyCombo e archivio docs/caccia_valore.csv
+        if mc_cc is not None:
+            now_ = pd.Timestamp(datetime.utcnow())
+            sel_ = caccia.select(hunt_items, now_)
+            cv_path = os.path.join("docs", caccia.CSV_NAME)
+            cv = caccia.load(cv_path)
+            cv = caccia.update(cv, sel_, [(lk_, fx_) for lk_, fx_, _ in hunt_items], now_)
+            n_cv = mycombo.reg_settle(cv, df, today)
+            caccia.save(cv, cv_path)
+            flags_ = {lk_: ld_["flag"] for lk_, ld_ in all_data.items()}
+            hunt_html = caccia.section_html(sel_, generated_at, flags_, mycombo.reg_summary(cv_path))
+            log.info("Caccia al valore: %d combo in lista (%d partite valutate), archivio %d righe (%d chiuse ora)", len(sel_), len(hunt_items), len(cv), n_cv)
+    except Exception as e:
+        log.warning("Caccia al valore non generata (%s: %s)", type(e).__name__, str(e)[:120])
+
+    html = generate_html(all_data, generated_at, mon, hunt_html)
     with open("docs/index.html", "w", encoding="utf-8") as f:
         f.write(html)
     try:                                                   # MyCombo: scenari per il browser e registro a carta (docs/mycombo_history.csv)

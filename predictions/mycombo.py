@@ -382,8 +382,9 @@ def compact(sim: dict, n: int = N_WEB) -> bytes:
     return arr.tobytes()
 
 
-def build_fixture(league: str, fix: dict, share, cc: dict, with_file: bool = True):
+def build_fixture(league: str, fix: dict, share, cc: dict, with_file: bool = True, extra=None):
     """(vista per la pagina, nome file, byte degli scenari) di una partita di campionato; None se mancano i parametri. Seed fisso per partita: stesso input, stesse combo.
+    extra: funzione opzionale (sim, parametri, partita) -> dati aggiuntivi in view['hunt'].
     with_file=False: nessun file di scenari (partite oltre WEB_DAYS giorni): la vista porta file = None."""
     p = fixture_params(fix.get("prediction"), fix.get("expected_stats"), share, fix.get("rare"))
     if p is None:
@@ -396,6 +397,8 @@ def build_fixture(league: str, fix: dict, share, cc: dict, with_file: bool = Tru
     name = f"{league}_{fix['date']}_{slug(fix['home'])}_{slug(fix['away'])}.bin"
     view = {"combos": combos, "file": f"mycombo/{name}" if with_file else None, "n": N_SIM, "n_web": N_WEB, "web_days": WEB_DAYS, "referee": fix.get("referee"), "version": VERSION}
     view["saves"] = {side: {"mean": round(float(sim[f"par_{side}"].mean()), 3), "over": {f"{L_:g}": round(float((sim[f"par_{side}"] > L_).mean()), 4) for L_ in PAR_LINES}} for side in ("c", "o")}
+    if extra is not None:                                                    # es. «Caccia al valore» (predictions/caccia.py): candidate dagli stessi scenari, tolte dalla vista prima di salvarla
+        view["hunt"] = extra(sim, p, fix)
     if "rosso" in sim:
         view["rare"] = {"red": {"p": round(p["red"], 5), "sim": round(float(sim["rosso"].mean()), 5)}}
     return view, name, (compact(sim) if with_file else None)
