@@ -342,7 +342,7 @@ import pandas as pd
 
 N_WEB = 4000                  # scenari salvati per il browser («componi tu»): i primi N_WEB dei 20.000 (stessa simulazione); errore standard <= 0,8 punti
 WEB_DAYS = 4                  # file di scenari solo per le partite dei prossimi WEB_DAYS giorni (il repository non deve crescere inutilmente)
-WEB_COLS = ["hg", "ag", "hth", "ath", "tiri_c", "tiri_o", "sot_c", "sot_o", "corner_t", "gialli_t", "par_c", "par_o", "rosso"]
+WEB_COLS = ["hg", "ag", "hth", "ath", "tiri_c", "tiri_o", "sot_c", "sot_o", "corner_t", "gialli_t", "par_c", "par_o", "rosso", "falli_t"]
 STAT_KEYS = {"tiri": "shots", "sot": "sot", "corner": "corners", "gialli": "yellows", "falli": "fouls"}
 
 
@@ -373,11 +373,12 @@ def slug(s: str) -> str:
 
 
 def compact(sim: dict, n: int = N_WEB) -> bytes:
-    """Scenari per il browser: file binario, una riga di 13 byte per scenario (gol, gol primo tempo, tiri e tiri in porta per squadra, corner e gialli totali, parate per squadra,
-    espulsione sì/no; l'ultima colonna e' 0 se il modello delle espulsioni non e' disponibile: la pagina lo sa da `combo.rare`)."""
+    """Scenari per il browser: file binario, una riga di 14 byte per scenario (gol, gol primo tempo, tiri e tiri in porta per squadra, corner e gialli totali, parate per squadra,
+    espulsione sì/no [colonna 12: 0 se il modello delle espulsioni non e' disponibile, la pagina lo sa da `combo.rare`], falli totali [colonna 13]).
+    I totali di tiri, tiri in porta e parate la pagina li ottiene sommando le colonne delle due squadre: stessi scenari, nessun modello nuovo."""
     cols = [sim["hg"], sim["ag"], sim["hth"], sim["ath"], sim["tiri_c"], sim["tiri_o"], sim["sot_c"], sim["sot_o"],
-            sim["corner_c"] + sim["corner_o"], sim["gialli_c"] + sim["gialli_o"], sim["par_c"], sim["par_o"], sim.get("rosso", np.zeros_like(sim["hg"]))]
-    arr = np.stack([np.minimum(c[:n], 255).astype(np.uint8) for c in cols], axis=1)          # (n, 10), riga = scenario
+            sim["corner_c"] + sim["corner_o"], sim["gialli_c"] + sim["gialli_o"], sim["par_c"], sim["par_o"], sim.get("rosso", np.zeros_like(sim["hg"])), sim["falli_c"] + sim["falli_o"]]
+    arr = np.stack([np.minimum(c[:n], 255).astype(np.uint8) for c in cols], axis=1)          # (n, 14), riga = scenario
     return arr.tobytes()
 
 

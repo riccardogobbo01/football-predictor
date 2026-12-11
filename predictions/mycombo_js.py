@@ -5,9 +5,11 @@ UI_JS = sezione «MyCombo» del pannello di dettaglio (combo proposte con calcol
 CORE_JS = r'''
 var MCCORE = (function () {
   "use strict";
-  var NCOL = 13;
-  var COL = { hg: 0, ag: 1, hth: 2, ath: 3, tiri_c: 4, tiri_o: 5, sot_c: 6, sot_o: 7, corner_t: 8, gialli_t: 9, par_c: 10, par_o: 11, rosso: 12 };
-  var STAT = { tiri: "tiri", sot: "tiri in porta", corner: "corner", gialli: "gialli", par: "parate" };
+  var NCOL = 14;
+  var COL = { hg: 0, ag: 1, hth: 2, ath: 3, tiri_c: 4, tiri_o: 5, sot_c: 6, sot_o: 7, corner_t: 8, gialli_t: 9, par_c: 10, par_o: 11, rosso: 12, falli_t: 13 };
+  // colonne da sommare per i totali (stessi scenari: casa + ospite in ogni scenario)
+  var TOT = { tiri: [4, 5], sot: [6, 7], corner: [8], gialli: [9], falli: [13], par: [10, 11] };
+  var STAT = { tiri: "tiri", sot: "tiri in porta", corner: "corner", gialli: "gialli", falli: "falli", par: "parate" };
   var RES = { "0": "1", "1": "X", "2": "2", "0,1": "1X", "0,2": "12", "1,2": "X2" };
   function n1(x) { return x.toFixed(1).replace(".", ","); }
 
@@ -64,8 +66,8 @@ var MCCORE = (function () {
       return function (d, o) { var x = d[o + col]; return s[3] === "over" ? x > s[4] : x < s[4]; };
     }
     if (k === "tot") {
-      col = COL[s[1] + "_t"];
-      return function (d, o) { var x = d[o + col]; return s[2] === "over" ? x > s[3] : x < s[3]; };
+      var tc = TOT[s[1]], c0 = tc[0], c1 = tc.length > 1 ? tc[1] : -1;
+      return function (d, o) { var x = d[o + c0] + (c1 >= 0 ? d[o + c1] : 0); return s[2] === "over" ? x > s[3] : x < s[3]; };
     }
     if (k === "red") {
       return function (d, o) { var r = d[o + 12] > 0; return s[1] ? r : !r; };
@@ -106,7 +108,7 @@ var MCCORE = (function () {
     return { ev: p * odds - 1, margin: (1 / p) / odds - 1, fair: 1 / p };
   }
 
-  return { NCOL: NCOL, COL: COL, label: label, code: code, archiveLine: archiveLine, legFn: legFn, decode: decode, stats: stats, parseOdds: parseOdds, ev: ev, n1: n1 };
+  return { NCOL: NCOL, COL: COL, TOT: TOT, label: label, code: code, archiveLine: archiveLine, legFn: legFn, decode: decode, stats: stats, parseOdds: parseOdds, ev: ev, n1: n1 };
 })();
 if (typeof module !== "undefined") { module.exports = MCCORE; }
 '''
@@ -146,7 +148,7 @@ var MCUI = (function () {
   function html(f) {
     var c = f.combo, h = f.home, a = f.away, out = "";
     out += '<div class="pn-note">Combo costruite da ' + c.n.toLocaleString("it-IT") + ' scenari simulati della partita (punteggio, primo tempo, tiri, tiri in porta, parate, corner, gialli, falli ed espulsione con le loro correlazioni). ' +
-      'Ogni giocata è un evento sullo stesso scenario, quindi la probabilità congiunta tiene conto delle dipendenze. Quota equa = 1 / probabilità congiunta. Corner e gialli sono <b>indicativi</b> (stime meno precise). Le parate di squadra e l\'espulsione (stima indicativa) si trovano solo in «componi tu». ' +
+      'Ogni giocata è un evento sullo stesso scenario, quindi la probabilità congiunta tiene conto delle dipendenze. Quota equa = 1 / probabilità congiunta. Corner e gialli sono <b>indicativi</b> (stime meno precise). Le parate di squadra, l\'espulsione (stima indicativa) e i mercati totali di tiri, tiri in porta, falli e parate si trovano solo in «componi tu». ' +
       'Validazione walk-forward 2022/23-2025/26 su 21.243 combo (simulatore con parate ed espulsione): probabilità prevista 36,7%, frequenza reale 36,5%.</div>';
     if (!c.combos.length) {
       return out + '<div class="pn-note">Nessuna combo con quota equa tra 2,00 e 3,00 per questa partita.</div>' + composeHtml(f);
@@ -166,6 +168,33 @@ var MCUI = (function () {
   // ───────── componi tu ─────────
   var OU = [["over", "Over"], ["under", "Under"]];
   function range(a, b) { var r = [], x; for (x = a; x <= b + 1e-9; x += 1) { r.push([String(x), M.n1(x)]); } return r; }
+  // linee dei mercati totali: quelle del pannello partita + tutte le linee x,5 tra media attesa - 2 e media attesa + 2 (copre le linee dei bookmaker); `extra` = linee fisse già presenti
+  var TKEY = { tiri: "shots", sot: "sot", corner: "corners", gialli: "yellows", falli: "fouls" };
+  function totMean(f, stat) {
+    if (stat === "par") { var sv = f.combo && f.combo.saves; return sv ? sv.c.mean + sv.o.mean : null; }
+    var o = f.stats && f.stats[TKEY[stat]];
+    return o && typeof o.total === "number" ? o.total : null;
+  }
+  function totLines(f, stat, extra) {
+    var m = totMean(f, stat), set = {}, ks = [], o = f.stats && f.stats[TKEY[stat]], x;
+    (extra || []).forEach(function (e) { set[e[0]] = 1; });
+    if (o && o.over) { Object.keys(o.over).forEach(function (k) { set[String(parseFloat(k))] = 1; }); }
+    if (m !== null) { for (x = Math.max(0.5, Math.floor(m - 2 - 0.5) + 0.5); x <= m + 2 + 1e-9; x += 1) { if (x >= m - 2 - 1e-9) { set[String(x)] = 1; } } }
+    Object.keys(set).forEach(function (k) { ks.push(parseFloat(k)); });
+    ks.sort(function (a, b) { return a - b; });
+    if (!ks.length) { return extra || []; }
+    return ks.map(function (v) { return [String(v), M.n1(v)]; });
+  }
+  function totDefault(f, stat, opts) {
+    var m = totMean(f, stat), best = null, d, bd = 1e9;
+    if (m === null) { return undefined; }
+    opts.forEach(function (o) { d = Math.abs(parseFloat(o[0]) - m); if (d < bd) { bd = d; best = o[0]; } });
+    return best === null ? undefined : best;
+  }
+  function totMarket(f, id, name, stat, extra) {
+    var opts = totLines(f, stat, extra);
+    return { id: id, name: name, stat: stat, fields: [["d", "", OU], ["l", "Linea", opts]], def: totDefault(f, stat, opts), spec: function (v) { return ["tot", stat, v.d, +v.l]; } };
+  }
   function markets(f) {
     return [
       { id: "res", name: "1X2", fields: [["v", "Esito", [["0", "1"], ["1", "X"], ["2", "2"]]]], spec: function (v) { return ["res", [+v.v]]; } },
@@ -177,8 +206,12 @@ var MCUI = (function () {
       { id: "tiri", name: "Tiri (squadra)", fields: [["s", "Squadra", [["c", f.home], ["o", f.away]]], ["d", "", OU], ["l", "Linea", range(3.5, 25.5)]], spec: function (v) { return ["team", "tiri", v.s, v.d, +v.l]; } },
       { id: "sot", name: "Tiri in porta (squadra)", fields: [["s", "Squadra", [["c", f.home], ["o", f.away]]], ["d", "", OU], ["l", "Linea", range(0.5, 12.5)]], spec: function (v) { return ["team", "sot", v.s, v.d, +v.l]; } },
       { id: "par", name: "Parate (squadra)", fields: [["s", "Squadra", [["c", f.home], ["o", f.away]]], ["d", "", OU], ["l", "Linea", range(0.5, 8.5)]], spec: function (v) { return ["team", "par", v.s, v.d, +v.l]; } },
-      { id: "gialli", name: "Gialli totali", fields: [["d", "", OU], ["l", "Linea", range(0.5, 8.5)]], spec: function (v) { return ["tot", "gialli", v.d, +v.l]; } },
-      { id: "corner", name: "Corner totali (indicativo)", fields: [["d", "", OU], ["l", "Linea", range(4.5, 16.5)]], spec: function (v) { return ["tot", "corner", v.d, +v.l]; } }
+      totMarket(f, "gialli", "Gialli totali", "gialli", range(0.5, 8.5)),
+      totMarket(f, "corner", "Corner totali (indicativo)", "corner", range(4.5, 16.5)),
+      totMarket(f, "tiri_t", "Tiri totali", "tiri", []),
+      totMarket(f, "sot_t", "Tiri in porta totali", "sot", []),
+      totMarket(f, "falli_t", "Falli totali", "falli", []),
+      totMarket(f, "par_t", "Parate totali", "par", [])
     ].concat(f.combo && f.combo.rare ? [
       { id: "red", name: "Espulsione (stima indicativa)", fields: [["v", "", [["1", "Almeno un rosso"], ["0", "Nessun rosso"]]]], spec: function (v) { return ["red", v.v === "1"]; } }
     ] : []);
@@ -192,7 +225,7 @@ var MCUI = (function () {
     var m = mk.filter(function (x) { return x.id === mid; })[0];
     return m.fields.map(function (fl) {
       var def = null;
-      if (fl[0] === "l") { def = (mid === "tiri") ? "11.5" : (mid === "sot") ? "3.5" : (mid === "par") ? "2.5" : (mid === "gialli") ? "3.5" : (mid === "corner") ? "9.5" : (mid === "gtot") ? "2.5" : undefined; }
+      if (fl[0] === "l") { def = (mid === "tiri") ? "11.5" : (mid === "sot") ? "3.5" : (mid === "par") ? "2.5" : (mid === "gtot") ? "2.5" : m.def; }
       return sel("mc-fld", fl[0], fl[2], def);
     }).join("");
   }
@@ -244,7 +277,8 @@ var MCUI = (function () {
       if (!r.ok) { throw new Error("HTTP " + r.status); }
       return r.arrayBuffer();
     }).then(function (buf) {
-      S.data = new Uint8Array(buf); S.n = Math.floor(buf.byteLength / M.NCOL); S.loading = false;
+      if (buf.byteLength % M.NCOL !== 0) { throw new Error("file degli scenari in un formato diverso: ricarica la pagina"); }
+      S.data = new Uint8Array(buf); S.n = buf.byteLength / M.NCOL; S.loading = false;
       msg.textContent = "";
       btn.hidden = true;
       box.querySelector(".mc-ui").hidden = false;
