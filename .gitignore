@@ -49,3 +49,4 @@ backtest/release_s7_parts/_cache/
 
 # archivio locale delle quote (round 20): mai nel repository
 data/private/
+backtest/round16a_parts/_cache/
