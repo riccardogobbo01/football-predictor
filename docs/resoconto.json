@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-10 19:53 UTC",
- "today": "2026-12-10",
+ "generated_at": "2026-12-11 04:19 UTC",
+ "today": "2026-12-11",
  "last_week": {
   "start": "2026-11-30",
   "end": "2026-12-06",
@@ -2363,7 +2363,7 @@
  "xg": {
   "n": 297,
   "first": "2026-11-02",
-  "last": "2026-12-10",
+  "last": "2026-12-11",
   "active": true,
   "by_week": {
    "2026-11-02": 53,
@@ -2378,7 +2378,7 @@
  },
  "model": {
   "trained_at": "2026-12-07 16:35 UTC",
-  "age_days": 3,
+  "age_days": 4,
   "late": false,
   "xg": {
    "source": "cache",
@@ -2474,26 +2474,26 @@
  },
  "secondary": {
   "status": {
-   "at": "2026-12-10 19:53 UTC",
+   "at": "2026-12-11 04:19 UTC",
    "enabled": true,
    "reason": null,
-   "used": 126,
-   "remaining": 374,
-   "calls": 2,
-   "credits_spent": 2,
-   "due": 1,
-   "recorded": 1,
+   "used": 164,
+   "remaining": 336,
+   "calls": 26,
+   "credits_spent": 38,
+   "due": 21,
+   "recorded": 21,
    "no_data": 0,
    "unmatched": [],
    "waiting_referee": 0,
    "budget_stop": false,
-   "rows": 1447,
-   "matches": 160,
+   "rows": 1643,
+   "matches": 181,
    "results_filled": 0
   },
   "markets": {
    "cards": {
-    "registered": 119,
+    "registered": 136,
     "with_result": 117,
     "bookmakers": [
      "mybookieag",
@@ -2503,7 +2503,7 @@
     "n_eval": 99
    },
    "corners": {
-    "registered": 160,
+    "registered": 181,
     "with_result": 156,
     "bookmakers": [
      "mybookieag",
@@ -2514,6 +2514,6 @@
    }
   },
   "min_eval": 200,
-  "matches": 160
+  "matches": 181
  }
 }
