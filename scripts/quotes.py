@@ -391,6 +391,40 @@ th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--border);whit
 """
 
 
+def coverage_html(df: pd.DataFrame) -> str:
+    """Sezione «copertura»: combo registrate e chiuse per famiglia e per bookmaker, e quante ne mancano alla soglia per il verdetto (MIN_VERDICT combo chiuse: il verdetto e' solo per famiglia)."""
+    def bar(done):
+        pctv = min(100, int(round(100 * done / MIN_VERDICT)))
+        return f'<div style="background:var(--border);border-radius:6px;height:8px;min-width:90px"><div style="background:var(--accent);width:{pctv}%;height:8px;border-radius:6px"></div></div>'
+
+    out = [f'<section><h2>Copertura: quanto manca ai {MIN_VERDICT} combo chiuse per il verdetto</h2>']
+    if df.empty:
+        out.append(f'<p class="note">Nessuna combo registrata. Il verdetto per famiglia richiede almeno {MIN_VERDICT} combo <b>chiuse</b> (partita finita e esito calcolato) nella famiglia; '
+                   'per ogni famiglia questa sezione mostrerà combo registrate, chiuse e quante ne mancano. Una famiglia è l\'insieme dei domini delle gambe (risultato, gol, tiri, tiri in porta, corner, falli, gialli, parate, espulsione) più il numero di giocate.</p>')
+        out.append(table(["Famiglia", "Combo registrate", "Chiuse", "Mancano ai " + str(MIN_VERDICT), "Avanzamento"], [["–", 0, 0, "–", ""]]))
+        out.append(table(["Bookmaker", "Righe registrate", "Combo", "Chiuse (righe)", "Mancano ai " + str(MIN_VERDICT), "Avanzamento"], [["–", 0, 0, 0, "–", ""]]))
+        return "".join(out) + "</section>"
+    d = df.copy()
+    d["closed"] = d["settled"].fillna(0).astype(int) == 1
+    rows = []
+    tot_reg = tot_closed = 0
+    for fam, g in sorted(d.groupby("family"), key=lambda kv: (-kv[1]["combo"].nunique(), str(kv[0]))):
+        reg, closed = int(g["combo"].nunique()), int(g[g["closed"]]["combo"].nunique())
+        tot_reg, tot_closed = tot_reg + reg, tot_closed + closed
+        miss = max(0, MIN_VERDICT - closed)
+        rows.append([html.escape(str(fam)), reg, closed, ("<b>0</b> (verdetto possibile)" if miss == 0 else str(miss)), bar(closed)])
+    rows.append(["<b>Totale</b>", tot_reg, tot_closed, "", ""])
+    out.append(table(["Famiglia", "Combo registrate", "Chiuse", "Mancano ai " + str(MIN_VERDICT), "Avanzamento"], rows))
+    rows = []
+    for bk, g in sorted(d.groupby("bookmaker"), key=lambda kv: str(kv[0]).lower()):
+        closed = int(g["closed"].sum())
+        miss = max(0, MIN_VERDICT - closed)
+        rows.append([html.escape(str(bk)), int(len(g)), int(g["combo"].nunique()), closed, ("<b>0</b>" if miss == 0 else str(miss)), bar(closed)])
+    out.append(table(["Bookmaker", "Righe registrate", "Combo", "Chiuse (righe)", "Mancano ai " + str(MIN_VERDICT), "Avanzamento"], rows))
+    out.append(f'<p class="note">Il verdetto del prereg si dà per famiglia, con almeno {MIN_VERDICT} combo chiuse (ogni combo conta una volta anche se ha più bookmaker). Per bookmaker la soglia è solo un riferimento di campione: le metriche per bookmaker non hanno verdetto.</p>')
+    return "".join(out) + "</section>"
+
+
 def cmd_report(a):
     df = load(a.dir)
     _, _, out_path = paths(a.dir)
@@ -417,6 +451,7 @@ def cmd_report(a):
             head.insert(3, "Verdetto")
         return f"<section><h2>{html.escape(title)}</h2>" + (table(head, rows) if rows else '<p class="note">Nessun dato.</p>') + "</section>"
 
+    sec.append(coverage_html(df))
     if len(df):
         df["family_k"] = df["family"]
     sec.append(block("Famiglia", "family", with_verdict=True))
