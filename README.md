@@ -113,7 +113,14 @@ del primo tempo previsti e reali, e `stats_version` (`config.STATS_VERSION`, sep
   d'ambiente o `.env`, mai nel codice o nei log). Dati in `docs/odds_secondary.csv` (una riga per partita, mercato, linea e bookmaker: quote Over/Under, probabilita' del mercato senza margine,
   probabilita' del modello sulla stessa linea al momento dell'istantanea, risultato reale a partita giocata); sezione «Mercati secondari (in raccolta)» del resoconto: partite registrate e, dalla
   200ª con risultato per mercato, log-loss del modello contro le quote senza margine (linea principale, IC a blocchi) e calibrazione. Prova della chiamata: `python scripts/odds_probe.py`.
-  Nel workflow `predict.yml` il passo «Generate predictions» deve avere `ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}` tra le variabili d'ambiente (`env:`).
+  **Dal 12/12/2026 la raccolta e' vicino al calcio d'inizio** e non e' piu' nel giro giornaliero (`predict.yml` non ha piu' `ODDS_API_KEY`): `scripts/odds_snapshot.py`, avviato da `.github/workflows/odds.yml`
+  (`workflow_dispatch`, gruppo di concorrenza `odds-snapshot`, secret `ODDS_API_KEY`), legge le partite da `docs/predictions.json` e registra UNA volta per partita le quote Over/Under di cartellini e corner
+  nella finestra tra 30 e 150 minuti prima del calcio d'inizio (`snapshot_type` = near; le righe della raccolta precedente, 3-40 ore prima, sono `early`). Stesso costo in crediti (mercati che restituiscono quote
+  × 1 regione); un giro senza partite nella finestra non fa nessuna chiamata; da 400 crediti usati solo Serie A, Premier League e Bundesliga, a 450 stop. Fa commit solo se `docs/odds_secondary.csv` cambia
+  (righe nuove o risultati completati) e prima del push fa `git pull --rebase` (3 tentativi, pausa casuale; nessun push forzato; se fallisce il CSV del giro resta come artefatto per 7 giorni). Resoconto: sezione
+  «Modello contro Pinnacle (vicino alla chiusura)» (solo righe near e Pinnacle, nessun verdetto prima di 300 partite con risultato per mercato) e, separata, la sezione della raccolta `early`.
+  **Job cron-job.org `odds-orario`** (un solo job): URL `https://api.github.com/repos/riccardogobbo01/football-predictor/actions/workflows/odds.yml/dispatches`, POST, corpo `{"ref":"main"}`, stessi header e stesso token
+  del job `predict`, **fuso Europe/Rome**, tutti i giorni, ore 10-20 al minuto 45 (11 giri al giorno; ogni calcio d'inizio degli ultimi 500 ha almeno due giri utili nella finestra 30-150 minuti).
 - **Avviso di previsioni vecchie**: la pagina mostra un avviso rosso se `generated_at` ha piu' di 30 ore (calcolato nel browser).
 - **Trigger esterno del job giornaliero** (opzionale: i cron di GitHub possono ritardare di ore o saltare). Procedura:
   1. Token: GitHub → Settings → Developer settings → Personal access tokens → *Fine-grained tokens* → Generate. Resource owner: il proprietario del repository; *Only select

@@ -1,0 +1,65 @@
+name: Odds snapshot
+
+# Giro leggero delle quote di cartellini e corner (The Odds API) vicino al calcio d'inizio: una lettura per partita tra 30 e 150 minuti prima.
+# Si avvia SOLO a mano o da cron-job.org (ogni ora alle hh:45, ore 10-20 Europe/Rome; vedi README). Un giro senza partite nella finestra non fa nessuna chiamata.
+# Scrive solo docs/odds_secondary.csv e docs/odds_secondary_status.json e fa commit solo se il CSV e' cambiato (righe nuove o risultati completati).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: odds-snapshot
+  cancel-in-progress: false
+
+jobs:
+  odds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install requests pandas numpy scipy
+
+      - name: Odds snapshot
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python scripts/odds_snapshot.py
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- docs/odds_secondary.csv; then
+            echo "Nessuna riga nuova: nessun commit"
+            git checkout -- docs/odds_secondary_status.json 2>/dev/null || true
+            exit 0
+          fi
+          git add docs/odds_secondary.csv docs/odds_secondary_status.json
+          git commit -m "chore: quote cartellini e corner $(date -u +%Y-%m-%d_%H:%M)"
+          for i in 1 2 3; do
+            if git pull --rebase -q && git push -q; then
+              echo "Push riuscito al tentativo $i"
+              exit 0
+            fi
+            echo "::warning::push non riuscito (tentativo $i/3)"
+            git rebase --abort 2>/dev/null || true
+            sleep $((RANDOM % 8 + 3))
+          done
+          echo "::error::Push non riuscito dopo 3 tentativi (nessun push forzato): le righe di questo giro non sono salvate; le partite ancora nella finestra saranno rilette al giro successivo"
+          exit 1
+
+      - name: Salva il CSV se il push e' fallito
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: odds_secondary_non_pushato
+          path: docs/odds_secondary.csv
+          retention-days: 7

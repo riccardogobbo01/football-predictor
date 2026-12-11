@@ -31,7 +31,6 @@ jobs:
       - name: Generate predictions
         env:
           FOOTBALL_DATA_ORG_KEY: ${{ secrets.FOOTBALL_DATA_ORG_KEY }}
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python scripts/generate_static.py
 
       - name: Collect ESPN events and players (forward only, low volume)
@@ -42,11 +41,21 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-                   git add docs/
-                   if [ -d data/espn ]; then git add data/espn/; fi
+          git add docs/
+          if [ -d data/espn ]; then git add data/espn/; fi
           if git diff --cached --quiet; then
             echo "Nessuna modifica"
-          else
-            git commit -m "chore: aggiorna previsioni $(date -u +%Y-%m-%d)"
-            git push
+            exit 0
           fi
+          git commit -m "chore: aggiorna previsioni $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            if git pull --rebase -q && git push -q; then
+              echo "Push riuscito al tentativo $i"
+              exit 0
+            fi
+            echo "::warning::push non riuscito (tentativo $i/3)"
+            git rebase --abort 2>/dev/null || true
+            sleep $((RANDOM % 8 + 3))
+          done
+          echo "::error::Push non riuscito dopo 3 tentativi (nessun push forzato): il giro di oggi non e' salvato, i dati vengono rigenerati al giro successivo"
+          exit 1

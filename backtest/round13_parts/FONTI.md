@@ -53,3 +53,8 @@ Il piano gratuito non dà la stagione in corso (solo 2022-2024) e non ha il para
 ## ESPN (decisione dell'11/12/2026)
 Nessuna raccolta storica: i termini Disney/ESPN vietano l'estrazione automatizzata (stessa regola di FotMob). Solo raccolta **in avanti**, a basso volume, delle partite di campionato giocate dal 1/12/2026 (eventi, giocatori e statistiche di squadra, `scripts/espn_collect.py`, dati in `data/espn/`); dettagli, codifiche verificate e controlli in `backtest/round13_parts/ESPN.md`. Per xG, xA e qualità dei tiri resta Understat (quando torna online).
 
+## The Odds API e quote dei bookmaker (decisioni del 11/12/2026)
+- **Nessuna chiamata in più a The Odds API**, nessuna sonda su 1X2 e totali (il round 11 ha già risposto: −19 % anche alle quote migliori), **nessun piano a pagamento**. Il «valore» su 1X2 e Over/Under dal CSV di football-data **no**.
+- Fatti verificati: per cartellini e corner (regione `eu`, mercati `alternate_totals_cards` e `alternate_totals_corners`) rispondono solo **Pinnacle** (75-96 partite per mercato) e **MyBookie.ag** (29 partite); **nessun bookmaker italiano** è nell'API (Sisal, Snai, Eurobet, Lottomatica, Goldbet, Planetwin365, Betflag assenti in ogni regione; Bet365 solo come `bet365_au` a pagamento; unico italiano `codere_it`). Costo documentato: mercati × regioni (non per bookmaker); `bookmakers=` conta 1 regione ogni 10; risposte vuote gratuite.
+- Cartellini e corner: **stesso numero di crediti, momento diverso**: una sola lettura per partita tra 30 e 150 minuti prima del calcio d'inizio (invece di 3-40 ore prima), per misurare il modello contro Pinnacle vicino alla chiusura. Le righe precedenti restano con `snapshot_type` = early e sono separate nel report.
+

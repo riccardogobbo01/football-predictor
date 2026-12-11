@@ -402,6 +402,41 @@ def mycombo_html(mc) -> str:
     return body + '</section>'
 
 
+def near_html(sec) -> str:
+    """Sezione «Modello contro Pinnacle (vicino alla chiusura)»: log-loss del modello e di Pinnacle senza margine su cartellini e corner, una lettura 30-150 minuti prima del calcio d'inizio
+    (solo righe near, solo Pinnacle), con IC a blocchi settimanali e numero di partite. Nessun verdetto prima di 300 partite con risultato per mercato."""
+    if not sec:
+        return ""
+    if sec.get("error"):
+        return f'<section><h2>Modello contro Pinnacle (vicino alla chiusura)</h2><p class="note">Non calcolato ({html.escape(str(sec["error"]))}).</p></section>'
+    st = sec.get("status") or {}
+    state = ""
+    if st.get("mode") == "near" and st.get("used") is not None:
+        state = f' Ultimo giro con crediti: {html.escape(str(st.get("at")))}, usati {st.get("used")} su {st.get("used") + st.get("remaining", 0)} nel mese.'
+        if st.get("priority_skipped"):
+            state += " <b>Crediti oltre l'80 %: solo Serie A, Premier League e Bundesliga.</b>"
+        if st.get("budget_stop"):
+            state += " <b>Soglia del 90 % raggiunta: chiamate sospese fino al nuovo mese.</b>"
+    names = {"cards": "Cartellini (gialli totali)", "corners": "Corner totali"}
+    rows = []
+    for k, label in names.items():
+        r = (sec.get("markets") or {}).get(k) or {}
+        e = r.get("eval")
+        n = r.get("with_result", 0)
+        if e:
+            d = e["delta"]
+            cells = [e["n"], _num(e["ll_model"], 4), _num(e["ll_market"], 4), f'{d[0]:+.4f} [{d[1]:+.4f}; {d[2]:+.4f}]'.replace(".", ","),
+                     html.escape(r.get("verdict") or f'nessun verdetto (n = {e["n"]} < {sec.get("min_eval")})')]
+        else:
+            cells = [0, "–", "–", "–", f'nessun verdetto (n = 0 < {sec.get("min_eval")})']
+        rows.append([label, r.get("registered", 0), n] + cells)
+    body = ('<section><h2>Modello contro Pinnacle (vicino alla chiusura)</h2><p class="note">Una lettura per partita tra 30 e 150 minuti prima del calcio d’inizio (solo righe <i>near</i>, solo Pinnacle), '
+            'confrontata con la probabilità del modello sulla stessa linea; si valuta la linea principale (più vicina al 50 % del mercato) con le quote senza margine, rimborsi esclusi. '
+            f'Nessun verdetto prima di {sec.get("min_eval")} partite con risultato per mercato (i numeri sotto soglia sono solo indicativi).{state}</p>'
+            + _table(["Mercato", "Partite registrate", "Con risultato", "Partite valutate", "Log-loss modello", "Log-loss Pinnacle senza margine", "Differenza (Pinnacle − modello; > 0 = modello migliore) [IC 95 % a blocchi]", "Verdetto"], rows))
+    return body + "</section>"
+
+
 def secondary_html(sec) -> str:
     """Sezione «Mercati secondari (in raccolta)»: quote di cartellini e corner (The Odds API, piano gratuito) contro le previsioni del modello."""
     if not sec:
@@ -429,7 +464,7 @@ def secondary_html(sec) -> str:
         else:
             cells = ["–", "–", f'dopo {sec.get("min_eval")} partite con risultato']
         rows.append([label, r.get("registered", 0), r.get("with_result", 0), ", ".join(r.get("bookmakers") or []) or "–"] + cells)
-    body = ('<section><h2>Mercati secondari (in raccolta)</h2><p class="note">Una istantanea per partita, il giorno prima del calcio d’inizio (Serie A: dopo la designazione dell’arbitro, se possibile), '
+    body = ('<section><h2>Mercati secondari (raccolta precedente, 3-40 ore prima)</h2><p class="note">Righe <i>early</i> (raccolta chiusa, sostituita da quella vicino al calcio d’inizio): una istantanea per partita, il giorno prima del calcio d’inizio (Serie A: dopo la designazione dell’arbitro, se possibile), '
             'delle quote Over/Under di cartellini e corner (The Odds API, piano gratuito), confrontate con la probabilità del modello sulla stessa linea. '
             'Si valuta la linea principale (la più vicina al 50 % del mercato) con le quote senza margine; i rimborsi sulle linee intere sono esclusi. '
             f'Log-loss e calibrazione compaiono dalla {sec.get("min_eval")}ª partita con risultato per mercato. {state}</p>'
@@ -473,7 +508,7 @@ def render(rep: dict) -> str:
             block_html(f'Ultima settimana completa ({lw["start"]} → {lw["end"]})', lw),
             block_html(f'Settimana in corso dal {cw["start"]} (parziale)', cw),
             '<section><h2>Settimane</h2>' + _table(["Settimana dal", "Partite", "Log-loss modello", "Log-loss mercato", "Gol attesi", "Gol reali", "Reali / attesi"], rows) + "</section>",
-            block_html("Totale dall'inizio del monitoraggio", tot), paper_html(rep.get("paper")), secondary_html(rep.get("secondary")), mycombo_html(rep.get("mycombo"))]
+            block_html("Totale dall'inizio del monitoraggio", tot), paper_html(rep.get("paper")), near_html(rep.get("near")), secondary_html(rep.get("secondary")), mycombo_html(rep.get("mycombo"))]
     return ('<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>Resoconto settimanale</title><style>' + CSS + '</style></head><body><main>' + "".join(body) + "</main></body></html>")
 
@@ -488,7 +523,8 @@ def main(history_path=None, out_dir=None, today=None, matches=None):
     except Exception as e:
         rep["mycombo"] = {"error": f"{type(e).__name__}: {e}"}
     try:                                                      # registro quote dei mercati secondari (docs/odds_secondary.csv)
-        rep["secondary"] = odds_secondary.summary(out_dir)
+        rep["secondary"] = odds_secondary.summary(out_dir)                   # raccolta precedente (early, 3-40 ore prima)
+        rep["near"] = odds_secondary.summary(out_dir, "near")               # modello contro Pinnacle vicino alla chiusura (30-150 minuti prima)
     except Exception as e:                                    # mai bloccare il resoconto
         rep["secondary"] = {"error": f"{type(e).__name__}: {e}"}
     with open(os.path.join(out_dir, "resoconto.html"), "w", encoding="utf-8") as fh:

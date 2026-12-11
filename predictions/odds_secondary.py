@@ -10,10 +10,15 @@ Regole (decise il 11/11/2026):
   - Chiave mancante o non valida, rete assente, risposte inattese: si scrive nel log e la generazione del sito prosegue (nessuna eccezione verso l'esterno).
   - La chiave e' letta da ODDS_API_KEY (variabile d'ambiente, in GitHub Actions il secret) o dal file .env locale; non viene mai scritta nei log, nei file o nei messaggi d'errore.
 
+Dal 12/12/2026 (modalita' "near", workflow .github/workflows/odds.yml avviato da cron-job.org ogni ora, scripts/odds_snapshot.py): stesso costo in crediti, momento diverso: UNA lettura per
+partita tra 30 e 150 MINUTI prima del calcio d'inizio (quote vicine alla chiusura), per misurare il modello contro Pinnacle. Un giro senza partite nella finestra non fa nessuna chiamata. Priorita':
+da 400 crediti usati (80 %) solo Serie A, Premier League e Bundesliga; a 450 (90 %) stop totale. Le righe della raccolta precedente (3-40 ore prima) hanno snapshot_type = early, le nuove near.
+La raccolta non e' piu' nel giro giornaliero (predict.yml): l'unico a scrivere il CSV e' il workflow delle quote, che completa anche real_total.
+
 docs/odds_secondary.csv (una riga per partita, mercato, linea e bookmaker; mai riscritta tranne `real_total`):
   snapshot_utc, league, match_date, kickoff_utc, home, away, market (cards|corners), line, bookmaker, odds_over, odds_under,
   p_over_mkt (probabilita' dell'Over senza margine, metodo power, escluso il rimborso sulle linee intere), p_over_model (P(totale > linea)), p_push_model (P(totale = linea),
-  0 sulle linee .5), hours_to_kickoff, referee_known, model_used, real_total (gialli o corner reali della partita, completato a partita giocata).
+  0 sulle linee .5), hours_to_kickoff, referee_known, model_used, real_total (gialli o corner reali della partita, completato a partita giocata), snapshot_type (early | near).
   Cartellini: il mercato del bookmaker puo' contare diversamente i rossi; real_total sono i gialli totali del CSV (HY+AY)."""
 import difflib
 import json
@@ -35,13 +40,18 @@ SPORT_KEYS = {"serie_a": "soccer_italy_serie_a", "premier_league": "soccer_epl",
               "la_liga": "soccer_spain_la_liga", "ligue_1": "soccer_france_ligue_one"}
 MARKETS = {"alternate_totals_cards": ("cards", "yellows"), "alternate_totals_corners": ("corners", "corners")}
 REGIONS = "eu"
-WINDOW_MAX_H, WINDOW_MIN_H = 40.0, 3.0
+WINDOW_MAX_H, WINDOW_MIN_H = 40.0, 3.0                              # modalita' early (raccolta chiusa)
+NEAR_MIN, NEAR_MAX = 30.0, 150.0                                    # modalita' near: minuti prima del calcio d'inizio
+LEAGUE_ORDER = ["serie_a", "premier_league", "bundesliga", "ligue_1", "la_liga"]
+PRIORITY_LEAGUES = ("serie_a", "premier_league", "bundesliga")
+PRIORITY_STOP = 0.80                                                # da qui in poi (modalita' near) solo le leghe prioritarie
+MIN_VERDICT_NEAR = 300                                              # partite con risultato per mercato prima di dare un verdetto sul confronto con Pinnacle
 SERIE_A_WAIT_H = 16.0
 BUDGET_STOP = 0.90
 CREDITS_PER_MATCH = len(MARKETS) * len(REGIONS.split(","))          # costo massimo di una partita
 MIN_EVAL = 200                                                      # partite con risultato per mercato prima di mostrare log-loss e calibrazione
 COLUMNS = ["snapshot_utc", "league", "match_date", "kickoff_utc", "home", "away", "market", "line", "bookmaker", "odds_over", "odds_under",
-           "p_over_mkt", "p_over_model", "p_push_model", "hours_to_kickoff", "referee_known", "model_used", "real_total"]
+           "p_over_mkt", "p_over_model", "p_push_model", "hours_to_kickoff", "referee_known", "model_used", "real_total", "snapshot_type"]
 KEY = ["league", "match_date", "home", "away"]
 PREFERRED_BOOK = "pinnacle"
 CSV_NAME, STATUS_NAME = "odds_secondary.csv", "odds_secondary_status.json"
@@ -177,7 +187,7 @@ def fair_over(over, under):
     return float(eloodds.power_devig(np.array([[over, under]]))[0, 0])
 
 
-def parse_odds(odds: dict, fix: dict, league: str, snapshot: str, hours: float, ref_known: bool, model_used) -> list:
+def parse_odds(odds: dict, fix: dict, league: str, snapshot: str, hours: float, ref_known: bool, model_used, snapshot_type: str = "early") -> list:
     """Righe del CSV da una risposta /events/{id}/odds."""
     stats = fix.get("expected_stats") or {}
     rows = []
@@ -198,7 +208,7 @@ def parse_odds(odds: dict, fix: dict, league: str, snapshot: str, hours: float, 
                 rows.append({"snapshot_utc": snapshot, "league": league, "match_date": fix["date"], "kickoff_utc": f"{fix['date']} {fix['time']}", "home": fix["home"],
                              "away": fix["away"], "market": market, "line": line, "bookmaker": b.get("key"), "odds_over": ov, "odds_under": un,
                              "p_over_mkt": fair_over(ov, un), "p_over_model": po, "p_push_model": pp, "hours_to_kickoff": round(hours, 1),
-                             "referee_known": int(bool(ref_known)), "model_used": model_used, "real_total": np.nan})
+                             "referee_known": int(bool(ref_known)), "model_used": model_used, "real_total": np.nan, "snapshot_type": snapshot_type})
     return rows
 
 
@@ -211,6 +221,7 @@ def load(path: str) -> pd.DataFrame:
     for c in COLUMNS:
         if c not in df:
             df[c] = np.nan
+    df["snapshot_type"] = df["snapshot_type"].astype(object).where(df["snapshot_type"].notna(), "early")      # righe della raccolta precedente
     return df[COLUMNS]
 
 
@@ -251,12 +262,14 @@ def _budget_ok(hdr: dict):
     return (used + CREDITS_PER_MATCH) <= BUDGET_STOP * total, used, total
 
 
-def run(all_data: dict, history, today, out_dir: str, log, now=None, key=None, http=http_get) -> dict:
-    """Raccoglie le istantanee dovute, completa i risultati e scrive CSV e stato. Non solleva mai eccezioni verso il chiamante."""
+def run(all_data: dict, history, today, out_dir: str, log, now=None, key=None, http=http_get, mode: str = "near") -> dict:
+    """Raccoglie le istantanee dovute, completa i risultati e scrive CSV e stato. Non solleva mai eccezioni verso il chiamante.
+    mode = "near" (default dal 12/12/2026): partite con calcio d'inizio tra NEAR_MIN e NEAR_MAX minuti da ora, una lettura sola per partita, priorita' alle leghe maggiori da PRIORITY_STOP;
+    mode = "early": la raccolta precedente (3-40 ore prima, attesa dell'arbitro in Serie A), non usata dai workflow."""
     now = now or datetime.now(timezone.utc)
     path, spath = os.path.join(out_dir, CSV_NAME), os.path.join(out_dir, STATUS_NAME)
-    st = {"at": now.strftime("%Y-%m-%d %H:%M UTC"), "enabled": False, "reason": None, "used": None, "remaining": None, "calls": 0, "credits_spent": 0, "due": 0,
-          "recorded": 0, "no_data": 0, "unmatched": [], "waiting_referee": 0, "budget_stop": False}
+    st = {"at": now.strftime("%Y-%m-%d %H:%M UTC"), "mode": mode, "enabled": False, "reason": None, "used": None, "remaining": None, "calls": 0, "credits_spent": 0, "due": 0,
+          "recorded": 0, "no_data": 0, "unmatched": [], "waiting_referee": 0, "budget_stop": False, "priority_skipped": []}
     try:
         df = load(path)
         key = load_key() if key is None else key
@@ -266,10 +279,13 @@ def run(all_data: dict, history, today, out_dir: str, log, now=None, key=None, h
             st["reason"] = "ODDS_API_KEY non impostata o ODDS_API_DISABLED attivo: raccolta saltata"
         else:
             st["enabled"] = True
-            done = set(map(tuple, df[KEY].drop_duplicates().to_numpy())) if len(df) else set()
+            same = df[df["snapshot_type"] == mode] if len(df) else df
+            done = set(map(tuple, same[KEY].drop_duplicates().to_numpy())) if len(same) else set()
             new_rows = []
             stop = False
-            for league, sk in SPORT_KEYS.items():
+            order = LEAGUE_ORDER if mode == "near" else list(SPORT_KEYS)
+            for league in order:
+                sk = SPORT_KEYS[league]
                 if stop:
                     break
                 cands = []
@@ -278,12 +294,16 @@ def run(all_data: dict, history, today, out_dir: str, log, now=None, key=None, h
                     if ko is None or (league, fix["date"], fix["home"], fix["away"]) in done:
                         continue
                     hrs = (ko - now).total_seconds() / 3600
-                    if not (WINDOW_MIN_H < hrs <= WINDOW_MAX_H):
-                        continue
                     ref = bool(fix.get("referee"))
-                    if league == "serie_a" and not ref and hrs > SERIE_A_WAIT_H:
-                        st["waiting_referee"] += 1
-                        continue
+                    if mode == "near":
+                        if not (NEAR_MIN <= hrs * 60 <= NEAR_MAX):
+                            continue
+                    else:
+                        if not (WINDOW_MIN_H < hrs <= WINDOW_MAX_H):
+                            continue
+                        if league == "serie_a" and not ref and hrs > SERIE_A_WAIT_H:
+                            st["waiting_referee"] += 1
+                            continue
                     cands.append((fix, ko, hrs, ref))
                 if not cands:
                     continue
@@ -297,6 +317,11 @@ def run(all_data: dict, history, today, out_dir: str, log, now=None, key=None, h
                     log.warning("  Mercati secondari %s: elenco partite non disponibile (%s)", league, err or "vuoto")
                     continue
                 st["used"], st["remaining"] = hdr.get("used", st["used"]), hdr.get("remaining", st["remaining"])
+                if mode == "near" and league not in PRIORITY_LEAGUES and st["used"] is not None and st["remaining"] is not None \
+                        and st["used"] >= PRIORITY_STOP * (st["used"] + st["remaining"]):
+                    st["priority_skipped"].append(league)                       # da 400 crediti usati su 500: solo Serie A, Premier League e Bundesliga
+                    log.warning("Mercati secondari: crediti usati %s su %s: %s saltata (priorita' alle leghe maggiori)", st["used"], st["used"] + st["remaining"], league)
+                    continue
                 matched = match_events(cands, events)
                 for i, (fix, ko, hrs, ref) in enumerate(cands):
                     if i not in matched:
@@ -322,7 +347,7 @@ def run(all_data: dict, history, today, out_dir: str, log, now=None, key=None, h
                         log.warning("  Mercati secondari: %s - %s: %s", fix["home"], fix["away"], err or "nessuna risposta")
                         continue
                     stats_model = (fix.get("expected_stats") or {}).get("model")
-                    rows = parse_odds(odds, fix, league, now.strftime("%Y-%m-%d %H:%M"), hrs, ref, stats_model)
+                    rows = parse_odds(odds, fix, league, now.strftime("%Y-%m-%d %H:%M"), hrs, ref, stats_model, mode)
                     if not rows:
                         st["no_data"] += 1
                         continue
@@ -391,14 +416,19 @@ def evaluate(d: pd.DataFrame) -> dict:
     return out
 
 
-def summary(out_dir: str) -> dict:
-    """Dati per la sezione del resoconto: partite registrate e con risultato per mercato, metriche dal 200ª partita con risultato, stato dell'ultima raccolta."""
-    res = {"status": None, "markets": {}, "min_eval": MIN_EVAL, "matches": 0}
+def summary(out_dir: str, snapshot_type: str = "early") -> dict:
+    """Dati per la sezione del resoconto: partite registrate e con risultato per mercato, metriche dal 200ª partita con risultato (early) o dalla 300ª per il verdetto (near), stato dell'ultima raccolta.
+    snapshot_type: "early" = raccolta 3-40 ore prima (chiusa), "near" = 30-150 minuti prima (modello contro Pinnacle vicino alla chiusura, solo quote Pinnacle)."""
+    near = snapshot_type == "near"
+    res = {"status": None, "markets": {}, "min_eval": MIN_VERDICT_NEAR if near else MIN_EVAL, "matches": 0, "snapshot_type": snapshot_type}
     try:
         res["status"] = json.load(open(os.path.join(out_dir, STATUS_NAME), encoding="utf-8"))
     except (OSError, ValueError):
         pass
     df = load(os.path.join(out_dir, CSV_NAME))
+    df = df[df["snapshot_type"] == snapshot_type]
+    if near:
+        df = df[df["bookmaker"] == PREFERRED_BOOK]
     if df.empty:
         return res
     res["matches"] = int(len(df[KEY].drop_duplicates()))
@@ -411,7 +441,13 @@ def summary(out_dir: str) -> dict:
         r["lines"] = float(round(dm.groupby(KEY)["line"].nunique().mean(), 1)) if len(dm) else 0
         e = evaluate(ml[ml["market"] == market])
         r["n_eval"] = e.get("n", 0)
-        if e.get("n", 0) >= MIN_EVAL:
+        if near:
+            if e.get("n", 0) >= 1:
+                r["eval"] = e                                              # numeri sempre mostrati; il verdetto solo da MIN_VERDICT_NEAR partite con risultato
+            if e.get("n", 0) >= MIN_VERDICT_NEAR:
+                d = e["delta"]
+                r["verdict"] = "modello migliore di Pinnacle" if d[1] > 0 else ("Pinnacle migliore del modello" if d[2] < 0 else "non distinguibile")
+        elif e.get("n", 0) >= MIN_EVAL:
             r["eval"] = e
         res["markets"][market] = r
     return res

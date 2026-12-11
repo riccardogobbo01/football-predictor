@@ -1763,11 +1763,7 @@ def main():
             log.info("MyCombo: %d partite con combo, registro %d combo (%d chiuse ora), %d file di scenari scritti", len(items), len(reg), n_closed, n_files)
     except Exception as e:
         log.warning("MyCombo: registro/scenari non scritti (%s: %s)", type(e).__name__, str(e)[:120])
-    try:                                                   # quote dei mercati secondari (cartellini, corner): solo raccolta, mai bloccare la generazione
-        from predictions import odds_secondary
-        odds_secondary.run(all_data, history, today, "docs", log)
-    except Exception as e:
-        log.warning("Mercati secondari non raccolti (%s: %s)", type(e).__name__, str(e)[:120])
+    # quote dei mercati secondari (cartellini, corner): dal 12/12/2026 le raccoglie solo il workflow odds.yml (30-150 minuti prima del calcio d'inizio); qui nessuna chiamata
     try:                                                   # resoconto settimanale (docs/resoconto.html): mai bloccare la generazione per un errore del report
         from scripts import weekly_report
         rep = weekly_report.main(history_path, "docs", today, matches=df)

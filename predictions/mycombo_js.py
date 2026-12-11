@@ -224,7 +224,7 @@ var MCUI = (function () {
     } else if (st.cnt === 0) {
       html += '<div class="mc-bad"><b>Probabilità praticamente zero</b>: nessuno scenario su ' + S.n.toLocaleString("it-IT") + ' le soddisfa tutte (meno dello 0,02%).</div>';
     }
-    html += '<div class="mc-nums"><div><span>Probabilità congiunta</span><b>' + pc(st.p) + '</b></div><div><span>Quota equa</span><b>' + (st.cnt ? od(1 / st.p) : "∞") + '</b></div>' +
+    html += '<div class="mc-nums"><div><span>Probabilità congiunta</span><b>' + pc(st.p) + '</b></div><div><span>Quota equa</span><b>' + (st.cnt ? od(1 / st.p) : "∞") + '</b>' + (st.cnt ? ' <small>gioca solo sopra ' + od(1.05 / st.p) + '</small>' : '') + '</div>' +
       '<div><span>Come se fossero indipendenti</span><b>' + pc(st.indep) + '</b></div></div>';
     if (st.cnt > 0 && st.cnt < 30) { html += '<div class="pn-note warn">Evento molto raro: stima su soli ' + st.cnt + ' scenari su ' + S.n.toLocaleString("it-IT") + ', molto incerta.</div>'; }
     html += '<div class="pn-note">Singole: ' + st.per.map(function (p, i) { return esc(lab(S.legs[i], h, a)) + ' ' + pc(p); }).join(" · ") +
