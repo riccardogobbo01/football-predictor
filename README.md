@@ -143,6 +143,10 @@ del primo tempo previsti e reali, e `stats_version` (`config.STATS_VERSION`, sep
   correnti; backup datato a ogni add), `settle` (chiude con `docs/history.csv` + statistiche reali, stessa `eval_spec` del registro a carta), `report` (data/private/report_quotes.html: margine implicito, EV, vinte contro attese
   con IC a blocchi settimanali e P&L a carta per famiglia, bookmaker e numero di giocate, verdetto per famiglia solo da 200 combo chiuse, elenco delle combo con EV > 0). Dati in `data/private/` (in `.gitignore`).
 
+- **Raccolta ESPN in avanti** (`scripts/espn_collect.py`, round 13, `backtest/round13_parts/ESPN.md`; nessun effetto su modello e sito): dopo la generazione, il workflow giornaliero scarica il riepilogo ESPN delle partite di campionato giocate dal 1/12/2026 e non ancora raccolte
+  (tetto 60 per giro, pausa >= 2 s, un solo nuovo tentativo; se ESPN fallisce il workflow continua) e salva in `data/espn/` (con commit) eventi (gol, autogol, rigori, gialli, rossi con `second_yellow`, cambi), giocatori, statistiche di squadra e una riga per partita con i controlli
+  (gol degli eventi = risultato, somma dei giocatori = squadra) e il confronto con football-data. Niente raccolta storica (termini d'uso); i JSON grezzi restano in `data/cache/` (ignorata).
+
 ## Regole di sviluppo
 - **The Odds API non va mai chiamata da copie di prova, anteprime locali o script di backtest** (ogni chiamata consuma i 500 crediti mensili del piano gratuito). Prima di lanciare `scripts/generate_static.py` o qualsiasi codice che importi
   `predictions.odds_secondary` fuori da GitHub Actions imposta `ODDS_API_DISABLED=1` (PowerShell: `$env:ODDS_API_DISABLED = "1"`): `odds_secondary.load_key()` restituisce chiave vuota anche se `ODDS_API_KEY` e' nell'ambiente

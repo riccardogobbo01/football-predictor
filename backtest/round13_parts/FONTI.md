@@ -49,3 +49,7 @@ Endpoint `getMatchData/{match_id}` (due librerie pubbliche; `match_id` già in `
 
 ## API-Football (sonda del 26/11/2026): chiusa
 Il piano gratuito non dà la stagione in corso (solo 2022-2024) e non ha il parametro `ids`: non serve alla produzione. Dettagli in `backtest/round13_parts/APIFOOTBALL.md`. Decisione dell'utente: fonte chiusa, nessuna raccolta.
+
+## ESPN (decisione dell'11/12/2026)
+Nessuna raccolta storica: i termini Disney/ESPN vietano l'estrazione automatizzata (stessa regola di FotMob). Solo raccolta **in avanti**, a basso volume, delle partite di campionato giocate dal 1/12/2026 (eventi, giocatori e statistiche di squadra, `scripts/espn_collect.py`, dati in `data/espn/`); dettagli, codifiche verificate e controlli in `backtest/round13_parts/ESPN.md`. Per xG, xA e qualità dei tiri resta Understat (quando torna online).
+
