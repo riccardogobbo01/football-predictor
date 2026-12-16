@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-15 06:37 UTC",
- "today": "2026-12-15",
+ "generated_at": "2026-12-16 00:33 UTC",
+ "today": "2026-12-16",
  "last_week": {
   "start": "2026-12-07",
   "end": "2026-12-13",
@@ -2524,9 +2524,9 @@
  "since": "2026-10-09",
  "provisional": 1,
  "xg": {
-  "n": 310,
+  "n": 317,
   "first": "2026-11-02",
-  "last": "2026-12-15",
+  "last": "2026-12-16",
   "active": true,
   "by_week": {
    "2026-11-02": 53,
@@ -2536,13 +2536,13 @@
    "2026-12-07": 48,
    "2026-12-14": 41,
    "2026-12-21": 12,
-   "2026-12-28": 3
+   "2026-12-28": 10
   },
   "reason": "modello con xG non disponibile"
  },
  "model": {
   "trained_at": "2026-12-14 21:53 UTC",
-  "age_days": 1,
+  "age_days": 2,
   "late": false,
   "xg": {
    "source": "cache",
@@ -2614,8 +2614,8 @@
   "fallback": 0
  },
  "mycombo": {
-  "proposed": 771,
-  "matches": 257,
+  "proposed": 792,
+  "matches": 264,
   "settled": 612,
   "won": 245,
   "p_mean": 0.36626045751633984,
