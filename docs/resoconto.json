@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21 12:00 UTC",
+ "generated_at": "2026-12-21 18:56 UTC",
  "today": "2026-12-21",
  "last_week": {
   "start": "2026-12-14",
@@ -1824,13 +1824,13 @@
   "reason": "modello con xG non disponibile"
  },
  "model": {
-  "trained_at": "2026-12-14 21:53 UTC",
-  "age_days": 7,
+  "trained_at": "2026-12-21 12:31 UTC",
+  "age_days": 0,
   "late": false,
   "xg": {
    "source": "cache",
    "asof": "2026-10-25",
-   "age_days": 50,
+   "age_days": 57,
    "too_old": true,
    "error": "Understat Serie A 2014: Expecting value: line 1 column 1 (char 0)",
    "mode": "without_xg_only",
