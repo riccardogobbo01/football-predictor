@@ -1,11 +1,11 @@
 {
  "start": "2026-12-01",
- "last_run_utc": "2026-12-20 15:16",
- "summaries_this_run": 0,
- "ok_this_run": 0,
+ "last_run_utc": "2026-12-21 04:20",
+ "summaries_this_run": 17,
+ "ok_this_run": 17,
  "failed_this_run": 0,
- "requests_this_run": 0,
+ "requests_this_run": 21,
  "pending_pairs": 0,
- "last_success_date": "2026-12-19",
- "matches_total": 129
+ "last_success_date": "2026-12-20",
+ "matches_total": 146
 }
