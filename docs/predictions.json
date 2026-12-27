@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27 11:15 UTC",
+  "generated_at": "2026-12-27 16:07 UTC",
   "model": {
     "name": "Poisson-stack (with_xg, ripiego without_xg)",
     "trained_at": "2026-12-21 12:31 UTC",
@@ -21,16 +21,16 @@
   },
   "stats_version": "s7-parate-rossi",
   "referee_status": {
-    "n": 98,
-    "with_referee": 0,
+    "n": 97,
+    "with_referee": 1,
     "by_league": {
       "Serie A": [
         28,
         0
       ],
       "Premier League": [
-        33,
-        0
+        32,
+        1
       ],
       "Bundesliga": [
         9,
@@ -45,11 +45,13 @@
         0
       ]
     },
-    "by_source": {},
+    "by_source": {
+      "football-data.org": 1
+    },
     "by_days_ahead": {
       "0": [
-        3,
-        0
+        2,
+        1
       ],
       "2": [
         3,
@@ -103,7 +105,7 @@
   },
   "model_counts": {
     "with_xg": 0,
-    "without_xg": 98,
+    "without_xg": 97,
     "cups_elo": 0
   },
   "cups_status": {
@@ -112,35 +114,35 @@
     "skipped": [],
     "cross_check": null,
     "fetched_on": "2026-12-27",
-    "clubs": 742
+    "clubs": 729
   },
   "monitor": {
     "version": "v6-eloodds",
     "window": 200,
     "min_n": 30,
     "tracked": 624,
-    "with_result": 526,
+    "with_result": 527,
     "tracked_all_versions": 705,
     "n": 155,
     "status": "ok",
     "since": "2026-10-16",
     "until": "2026-11-01",
     "over25": {
-      "n": 526,
-      "pred": 0.5512768631178707,
-      "real": 0.5760456273764258,
-      "diff_pp": -2.476876425855512,
-      "se_pp": 2.1276191777752578,
+      "n": 527,
+      "pred": 0.5513329981024667,
+      "real": 0.5768500948766604,
+      "diff_pp": -2.551709677419367,
+      "se_pp": 2.1250707819328363,
       "since": "2026-10-16",
-      "until": "2026-12-26",
+      "until": "2026-12-27",
       "all_versions": {
-        "n": 574,
-        "pred": 0.5522074912891985,
-        "real": 0.5888501742160279,
-        "diff_pp": -3.6642682926829373,
-        "se_pp": 2.0298423309613103,
+        "n": 575,
+        "pred": 0.5522573217391304,
+        "real": 0.5895652173913043,
+        "diff_pp": -3.730789565217385,
+        "se_pp": 2.027622877759101,
         "since": "2026-10-09",
-        "until": "2026-12-26"
+        "until": "2026-12-27"
       }
     },
     "with_xg": 0.9165648389364217,
@@ -15135,552 +15137,14 @@
       "fixtures": [
         {
           "date": "2026-12-27",
-          "time": "14:00",
-          "home": "Coventry City",
-          "away": "Chelsea",
-          "home_full": "Coventry City FC",
-          "away_full": "Chelsea FC",
-          "matchday": 17,
-          "referee": null,
-          "home_dc": "Coventry",
-          "away_dc": "Chelsea",
-          "new_team": false,
-          "prediction": {
-            "exp_goals_home": 1.17,
-            "exp_goals_away": 1.85,
-            "prob_home": 0.23585,
-            "prob_draw": 0.23839,
-            "prob_away": 0.52577,
-            "prob_o05": 0.94579,
-            "prob_o15": 0.80886,
-            "prob_o25": 0.58086,
-            "prob_o35": 0.35683,
-            "prob_btts": 0.58673,
-            "prob_cs_home": 0.15797,
-            "prob_cs_away": 0.30951,
-            "top_scores": [
-              [
-                1,
-                1,
-                11.1
-              ],
-              [
-                1,
-                2,
-                9.8
-              ],
-              [
-                0,
-                1,
-                8.5
-              ],
-              [
-                0,
-                2,
-                8.3
-              ],
-              [
-                2,
-                1,
-                6.2
-              ],
-              [
-                1,
-                3,
-                6.0
-              ]
-            ],
-            "rec_outcome": "2",
-            "rec_threshold": 0.42,
-            "rec_score": [
-              1,
-              2,
-              9.8
-            ],
-            "sim": {
-              "mu": 1.172752,
-              "nu": 1.845384,
-              "rho": -0.05024
-            },
-            "model": "without_xg",
-            "fallback_reason": "modello con xG non disponibile (xG fermi al 2026-10-25: cache piu' vecchia di 30 giorni)",
-            "first_half": {
-              "p_home": 0.21634,
-              "p_draw": 0.38552,
-              "p_away": 0.39815,
-              "o05": 0.73892,
-              "o15": 0.38831,
-              "exp_home": 0.522,
-              "exp_away": 0.821,
-              "exp_total": 1.343,
-              "share": 0.445
-            }
-          },
-          "market": {
-            "home": 0.19483,
-            "draw": 0.21194,
-            "away": 0.59323,
-            "source": "fixtures"
-          },
-          "expected_stats": {
-            "model": "without_xg",
-            "note": "Modello validato con backtest. Queste statistiche variano molto da partita a partita: guarda l'intervallo e le probabilità, non solo il numero medio.",
-            "shots": {
-              "home": 11.2,
-              "away": 15.9,
-              "total": 27.1,
-              "int_home": [
-                6,
-                15,
-                0.799
-              ],
-              "int_away": [
-                9,
-                21,
-                0.792
-              ],
-              "int_total": [
-                20,
-                34,
-                0.8058
-              ],
-              "over": {
-                "23.5": 0.725,
-                "25.5": 0.5948,
-                "27.5": 0.4573
-              },
-              "sim": [
-                11.23114,
-                15.89369,
-                0.03651,
-                0.046907
-              ],
-              "nb": [
-                27.12483,
-                0.009034
-              ],
-              "base": [
-                10.7492,
-                15.7007
-              ],
-              "level": {
-                "home": 1.0448,
-                "away": 1.0123,
-                "pct": 2.6
-              }
-            },
-            "sot": {
-              "home": 4.2,
-              "away": 5.7,
-              "total": 9.9,
-              "int_home": [
-                2,
-                6,
-                0.7694
-              ],
-              "int_away": [
-                3,
-                8,
-                0.7725
-              ],
-              "int_total": [
-                6,
-                13,
-                0.7832
-              ],
-              "over": {
-                "7.5": 0.7551,
-                "8.5": 0.6419,
-                "9.5": 0.5198,
-                "10.5": 0.4003
-              },
-              "sim": [
-                4.18698,
-                5.67432,
-                0.025266,
-                0.025266
-              ],
-              "nb": [
-                9.8613,
-                0.009371
-              ],
-              "base": [
-                3.981,
-                5.6893
-              ],
-              "level": {
-                "home": 1.0517,
-                "away": 0.9974,
-                "pct": 2.0
-              }
-            },
-            "corners": {
-              "home": 3.9,
-              "away": 5.8,
-              "total": 9.7,
-              "int_home": [
-                1,
-                6,
-                0.8373
-              ],
-              "int_away": [
-                2,
-                8,
-                0.79
-              ],
-              "int_total": [
-                6,
-                13,
-                0.778
-              ],
-              "over": {
-                "8.5": 0.6183,
-                "9.5": 0.4971,
-                "10.5": 0.3806,
-                "11.5": 0.2776
-              },
-              "sim": [
-                3.92223,
-                5.76881,
-                0.079842,
-                0.079842
-              ],
-              "nb": [
-                9.69104,
-                0.014375
-              ],
-              "base": [
-                3.9279,
-                5.9289
-              ],
-              "level": {
-                "home": 0.9985,
-                "away": 0.973,
-                "pct": -1.7
-              }
-            },
-            "yellows": {
-              "home": 1.6,
-              "away": 2.1,
-              "total": 3.8,
-              "int_home": [
-                0,
-                2,
-                0.772
-              ],
-              "int_away": [
-                0,
-                3,
-                0.8318
-              ],
-              "int_total": [
-                2,
-                6,
-                0.8018
-              ],
-              "over": {
-                "2.5": 0.7278,
-                "3.5": 0.5223,
-                "4.5": 0.3282,
-                "5.5": 0.1815
-              },
-              "sim": [
-                1.64361,
-                2.13609,
-                0.0001,
-                0.0001
-              ],
-              "nb": [
-                3.7797,
-                0.0001
-              ],
-              "base": [
-                1.5542,
-                1.8305
-              ],
-              "level": {
-                "home": 1.0576,
-                "away": 1.167,
-                "pct": 11.7
-              },
-              "referee": {
-                "name": null,
-                "delta": null
-              }
-            },
-            "fouls": {
-              "home": 11.6,
-              "away": 11.0,
-              "total": 22.6,
-              "int_home": [
-                7,
-                15,
-                0.8026
-              ],
-              "int_away": [
-                7,
-                15,
-                0.8178
-              ],
-              "int_total": [
-                16,
-                28,
-                0.8031
-              ],
-              "over": {
-                "22.5": 0.49,
-                "24.5": 0.3394,
-                "26.5": 0.2144
-              },
-              "sim": [
-                11.62546,
-                10.95974,
-                0.005053,
-                0.005053
-              ],
-              "nb": [
-                22.5852,
-                0.005927
-              ],
-              "base": [
-                11.0498,
-                10.5509
-              ],
-              "level": {
-                "home": 1.0521,
-                "away": 1.0387,
-                "pct": 4.6
-              },
-              "referee": {
-                "name": null,
-                "delta": null
-              }
-            },
-            "who_more": {
-              "shots": [
-                0.2373,
-                0.0461,
-                0.7166
-              ],
-              "corners": [
-                0.2747,
-                0.0939,
-                0.6314
-              ],
-              "corner_handicap": {
-                "home_m15": 0.1943,
-                "home_p15": 0.4705,
-                "away_m15": 0.5295,
-                "away_p15": 0.8057
-              },
-              "yellows": [
-                0.2782,
-                0.2281,
-                0.4937
-              ]
-            }
-          },
-          "context": {
-            "home": {
-              "rest_days": 8,
-              "form": [
-                {
-                  "r": "P",
-                  "tip": "a Leeds 0-3 (28/11)"
-                },
-                {
-                  "r": "V",
-                  "tip": "vs Ipswich 2-0 (01/12)"
-                },
-                {
-                  "r": "P",
-                  "tip": "a Man United 1-3 (05/12)"
-                },
-                {
-                  "r": "P",
-                  "tip": "vs Aston Villa 0-6 (13/12)"
-                },
-                {
-                  "r": "N",
-                  "tip": "a Bournemouth 1-1 (19/12)"
-                }
-              ],
-              "pi_rating": -0.21,
-              "pi_rank": 19,
-              "pi_n": 20,
-              "eo_rating": 1311.2,
-              "eo_rank": 18,
-              "eo_n": 20
-            },
-            "away": {
-              "rest_days": 6,
-              "form": [
-                {
-                  "r": "P",
-                  "tip": "a Nott'm Forest 2-3 (27/11)"
-                },
-                {
-                  "r": "V",
-                  "tip": "vs Crystal Palace 2-1 (02/12)"
-                },
-                {
-                  "r": "V",
-                  "tip": "vs Liverpool 3-0 (05/12)"
-                },
-                {
-                  "r": "N",
-                  "tip": "a Man City 3-3 (12/12)"
-                },
-                {
-                  "r": "P",
-                  "tip": "vs Aston Villa 0-2 (21/12)"
-                }
-              ],
-              "pi_rating": 0.55,
-              "pi_rank": 10,
-              "pi_n": 20,
-              "eo_rating": 1472.7,
-              "eo_rank": 9,
-              "eo_n": 20
-            }
-          },
-          "rare": {
-            "red": {
-              "p": 0.14075,
-              "lam": [
-                0.06957,
-                0.08214
-              ],
-              "g": 1.0972,
-              "p_home": 0.0672,
-              "p_away": 0.07885
-            }
-          },
-          "mycombo": {
-            "combos": [
-              {
-                "specs": [
-                  [
-                    "gtot",
-                    "over",
-                    2.5
-                  ],
-                  [
-                    "btts",
-                    true
-                  ],
-                  [
-                    "htou",
-                    0.5
-                  ]
-                ],
-                "p": 0.4272,
-                "fair": 2.341,
-                "p_indep": 0.25203,
-                "k": 3
-              },
-              {
-                "specs": [
-                  [
-                    "gtot",
-                    "over",
-                    1.5
-                  ],
-                  [
-                    "team",
-                    "tiri",
-                    "o",
-                    "over",
-                    14.5
-                  ],
-                  [
-                    "team",
-                    "sot",
-                    "o",
-                    "over",
-                    5.5
-                  ]
-                ],
-                "p": 0.33855,
-                "fair": 2.954,
-                "p_indep": 0.22583,
-                "k": 3
-              },
-              {
-                "specs": [
-                  [
-                    "gtot",
-                    "over",
-                    1.5
-                  ],
-                  [
-                    "htou",
-                    0.5
-                  ],
-                  [
-                    "team",
-                    "sot",
-                    "c",
-                    "under",
-                    5.5
-                  ],
-                  [
-                    "team",
-                    "sot",
-                    "o",
-                    "over",
-                    4.5
-                  ]
-                ],
-                "p": 0.3486,
-                "fair": 2.869,
-                "p_indep": 0.28851,
-                "k": 4
-              }
-            ],
-            "file": "mycombo/premier_league_2026-12-27_coventry-city_chelsea.bin",
-            "n": 20000,
-            "n_web": 4000,
-            "web_days": 4,
-            "referee": null,
-            "version": "mc2-t2-rossi",
-            "saves": {
-              "c": {
-                "mean": 3.834,
-                "over": {
-                  "1.5": 0.869,
-                  "2.5": 0.7111,
-                  "3.5": 0.523,
-                  "4.5": 0.3456
-                }
-              },
-              "o": {
-                "mean": 3.012,
-                "over": {
-                  "1.5": 0.7837,
-                  "2.5": 0.5698,
-                  "3.5": 0.3594,
-                  "4.5": 0.1979
-                }
-              }
-            },
-            "rare": {
-              "red": {
-                "p": 0.14075,
-                "sim": 0.1423
-              }
-            }
-          }
-        },
-        {
-          "date": "2026-12-27",
           "time": "16:30",
           "home": "Man United",
           "away": "Nottingham",
           "home_full": "Manchester United FC",
           "away_full": "Nottingham Forest FC",
           "matchday": 17,
-          "referee": null,
+          "referee": "Andy Madley",
+          "referee_source": "football-data.org",
           "home_dc": "Man United",
           "away_dc": "Nott'm Forest",
           "new_team": false,
@@ -15901,41 +15365,41 @@
             "yellows": {
               "home": 1.9,
               "away": 2.4,
-              "total": 4.3,
+              "total": 4.2,
               "int_home": [
-                0,
+                1,
                 3,
-                0.8725
+                0.7258
               ],
               "int_away": [
                 1,
                 4,
-                0.8125
+                0.8146
               ],
               "int_total": [
                 2,
                 6,
-                0.7815
+                0.7885
               ],
               "over": {
-                "2.5": 0.8071,
-                "3.5": 0.6294,
-                "4.5": 0.4366,
-                "5.5": 0.2695
+                "2.5": 0.7919,
+                "3.5": 0.6076,
+                "4.5": 0.4134,
+                "5.5": 0.2496
               },
               "sim": [
-                1.91282,
-                2.42394,
+                1.85672,
+                2.36001,
                 0.0001,
                 0.0001
               ],
               "nb": [
-                4.33676,
+                4.21673,
                 0.0001
               ],
               "base": [
-                1.8087,
-                2.0771
+                1.7557,
+                2.0223
               ],
               "level": {
                 "home": 1.0576,
@@ -15943,47 +15407,47 @@
                 "pct": 11.6
               },
               "referee": {
-                "name": null,
-                "delta": null
+                "name": "Andy Madley",
+                "delta": -0.12
               }
             },
             "fouls": {
-              "home": 11.3,
-              "away": 12.1,
-              "total": 23.4,
+              "home": 12.0,
+              "away": 12.8,
+              "total": 24.8,
               "int_home": [
-                7,
-                15,
-                0.812
-              ],
-              "int_away": [
                 8,
                 16,
-                0.7949
+                0.7966
+              ],
+              "int_away": [
+                9,
+                17,
+                0.7774
               ],
               "int_total": [
-                17,
-                29,
-                0.7947
+                18,
+                31,
+                0.8133
               ],
               "over": {
-                "22.5": 0.5538,
-                "24.5": 0.4009,
-                "26.5": 0.2657
+                "22.5": 0.6545,
+                "24.5": 0.5061,
+                "26.5": 0.3611
               },
               "sim": [
-                11.29952,
-                12.10709,
+                11.96583,
+                12.83134,
                 0.005053,
                 0.005053
               ],
               "nb": [
-                23.40661,
+                24.79717,
                 0.005927
               ],
               "base": [
-                10.74,
-                11.6555
+                11.3733,
+                12.3527
               ],
               "level": {
                 "home": 1.0521,
@@ -15991,8 +15455,8 @@
                 "pct": 4.5
               },
               "referee": {
-                "name": null,
-                "delta": null
+                "name": "Andy Madley",
+                "delta": 1.39
               }
             },
             "who_more": {
@@ -16013,9 +15477,9 @@
                 "away_p15": 0.4824
               },
               "yellows": [
-                0.289,
-                0.2114,
-                0.4996
+                0.2876,
+                0.2148,
+                0.4976
               ]
             }
           },
@@ -16085,14 +15549,14 @@
           },
           "rare": {
             "red": {
-              "p": 0.16049,
+              "p": 0.15655,
               "lam": [
-                0.08022,
-                0.09472
+                0.07808,
+                0.09218
               ],
-              "g": 1.2652,
-              "p_home": 0.07709,
-              "p_away": 0.09037
+              "g": 1.2314,
+              "p_home": 0.07511,
+              "p_away": 0.08806
             }
           },
           "mycombo": {
@@ -16173,7 +15637,7 @@
             "n": 20000,
             "n_web": 4000,
             "web_days": 4,
-            "referee": null,
+            "referee": "Andy Madley",
             "version": "mc2-t2-rossi",
             "saves": {
               "c": {
@@ -16197,8 +15661,8 @@
             },
             "rare": {
               "red": {
-                "p": 0.16049,
-                "sim": 0.16425
+                "p": 0.15655,
+                "sim": 0.15985
               }
             }
           }
